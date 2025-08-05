@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  static final Color primaryThemeColor = hexToColor('#7D6139');
+  static final Color secondaryColour = hexToColor('#FCF2D9');
+  static final Color navigavtionColor = hexToColor('#FCF2D9');
+  static final Color textPrimaryColor = hexToColor('#32332A');
+  static final Color whiteColor = hexToColor('#FFFFFF');
+  static final Color text = hexToColor('#393F42');
+  static final Color hex696969 = hexToColor('#696969');
+  static final Color hex2E2E2E = hexToColor('#2E2E2E');
+  static final Color hex5C5C5C = hexToColor('#5C5C5C');
+  static final Color hex718096 = hexToColor('#718096');
+  static final Color hex2B1F1F = hexToColor('#2B1F1F');
+  static final Color neutralGrey700 = hexToColor('#1F2937');
+  static final Color neutralGrey400 = hexToColor('#9CA3AF');
+  static final Color neutralGrey500 = hexToColor('#6B7280');
+
+  static Color hexToColor(String hex) {
+    hex = hex.replaceFirst('#', '');
+    if (hex.length == 6) hex = 'FF$hex';
+    return Color(int.parse(hex, radix: 16));
+  }
+}

@@ -1,0 +1,47 @@
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+flutter_*.png
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related
+.vscode/
+
+# Android related
+android/local.properties
+android/.gradle/
+android/app/key.properties
+
+# iOS related
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/.symlinks
+ios/Pods
+ios/Runner.xcworkspace
+ios/build/
+
+# Web related
+web/.dart_tool/
+web/build/
+
+# macOS/Linux/Windows builds
+macos/Flutter/ephemeral/
+macos/build/
+linux/build/
+windows/build/
+
+# Firebase generated files
+.firebase/
+
+# Other
+*.log
+*.tmp
+*.swp

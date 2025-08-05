@@ -1,0 +1,40 @@
+class AppAssets {
+  //onboarding
+  static const String splashBgImage = 'assets/onboarding/splash_bg_image.png';
+  static const String splashIcon = 'assets/onboarding/splash_logo.svg';
+  static const String welcomeBottomCurve =
+      'assets/onboarding/welcome_bottom_curve.png';
+  static const String welcomePerson = 'assets/onboarding/welcome_person.png';
+  static const String welcomeLogo = 'assets/onboarding/welcome_logo.svg';
+  static const String loginTopImage = 'assets/onboarding/login_top_image.png';
+  static const String indiaLogo = 'assets/onboarding/india_logo.png';
+  static const String signInGoogle = 'assets/onboarding/sign_in_google.png';
+  static const String signInApple = 'assets/onboarding/sign_in_apple.png';
+  static const String signInFacebook = 'assets/onboarding/sign_in_facebook.png';
+  static const String tutorialBg = 'assets/onboarding/tutorial_bg.png';
+  static const String sellerLoginIcon =
+      'assets/onboarding/seller_login_icon.svg';
+  static const String sellerRegistrationIcon =
+      'assets/onboarding/seller_registration_icon.svg';
+  static const String loginEmailIcon = 'assets/onboarding/login_email_icon.svg';
+
+  //Home
+  static const String homeCart = 'assets/home/home_cart.svg';
+  static const String homeScreenLogo = 'assets/home/home_screen_logo.svg';
+  static const String homeSearchSort = 'assets/home/home_search_sort.svg';
+  static const String homeSearch = 'assets/home/home_search.svg';
+  static const String homeMenu = 'assets/home/home_menu.svg';
+  static const String homeNotification = 'assets/home/home_notification.svg';
+  static const String dealOfDayBgImage =
+      'assets/home/deal_of_day_bg_banner.png';
+  static const String dealOfDayHandCraftTrans =
+      'assets/home/deal_of_day_handcraft_transperent.png';
+  static const String productRatingIcon = 'assets/home/product_rating_icon.svg';
+
+//Tab
+  static const String tabCategories = 'assets/home/tab_categories.svg';
+  static const String tabHome = 'assets/home/tab_home.svg';
+  static const String tabOrder = 'assets/home/tab_order.svg';
+  static const String tabProfile = 'assets/home/tab_profile.svg';
+  static const String tabWhatApp = 'assets/home/tab_what_app.svg';
+}
