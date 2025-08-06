@@ -30,6 +30,11 @@ class AppAssets {
   static const String dealOfDayHandCraftTrans =
       'assets/home/deal_of_day_handcraft_transperent.png';
   static const String productRatingIcon = 'assets/home/product_rating_icon.svg';
+  static const String cartIcon = 'assets/home/cart_nav.svg';
+  static const String filterProduct = 'assets/home/filter_product.svg';
+  static const String sortProduct = 'assets/home/sort_product.svg';
+  static const String searchProductEmpty =
+      'assets/home/search_product_empty.png';
 
 //Tab
   static const String tabCategories = 'assets/home/tab_categories.svg';

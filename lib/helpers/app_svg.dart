@@ -56,6 +56,15 @@ class AppSvg {
   static SvgPicture tabWhatApp =
       SvgPicture.asset(AppAssets.tabWhatApp, height: 22, width: 22);
 
+  static SvgPicture cartIcon =
+      SvgPicture.asset(AppAssets.cartIcon, height: 28, width: 28);
+
+  static SvgPicture filterProduct =
+      SvgPicture.asset(AppAssets.filterProduct, height: 24, width: 24);
+
+  static SvgPicture sortProduct =
+      SvgPicture.asset(AppAssets.sortProduct, height: 24, width: 24);
+
 //Side Menu
   static SvgPicture sideMenuAccount =
       SvgPicture.asset(AppAssets.sideMenuAccount, height: 25, width: 25);

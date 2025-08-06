@@ -10,6 +10,7 @@ class CategoryView extends GetView<CategoryController> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: const CommonBackButtonAppBar(title: 'Categories'),
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Row(
@@ -109,23 +110,28 @@ class CategoryView extends GetView<CategoryController> {
                     ),
                     itemBuilder: (context, index) {
                       final item = subcategories[index];
-                      return Column(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(
-                              item['image']!,
-                              width: double.infinity,
-                              height: 120,
-                              fit: BoxFit.cover,
+                      return GestureDetector(
+                        child: Column(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.asset(
+                                item['image']!,
+                                width: double.infinity,
+                                height: 120,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            item['title']!,
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          )
-                        ],
+                            const SizedBox(height: 6),
+                            Text(
+                              item['title']!,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w600),
+                            )
+                          ],
+                        ),
+                        onTap: () => controller
+                            .didTapSubCategory(index), // 👈 pass index
                       );
                     },
                   );

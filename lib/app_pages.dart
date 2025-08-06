@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/modules/categories/productSearch/product_search_binding.dart';
+import 'package:handmark_customer_app/modules/categories/productSearch/product_search_view.dart';
 import 'package:handmark_customer_app/modules/mainTab/main_tab_binding.dart';
 import 'app_routes.dart';
 import 'modules/onboarding/splash/splash_binding.dart';
@@ -51,6 +53,11 @@ class AppPages {
       name: AppRoutes.notifications,
       page: () => const NotificationsView(),
       binding: NotificationsBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.productSearch,
+      page: () => ProductSearchView(),
+      binding: ProductSearchBinding(),
     ),
   ];
 }
