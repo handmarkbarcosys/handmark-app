@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
-import 'package:handmark_customer_app/home/sections/home_trending_product_card.dart';
+import 'package:handmark_customer_app/modules/home/homeView/sections/home_trending_product_card.dart';
 
 class HomeTrending extends StatelessWidget {
   const HomeTrending({Key? key}) : super(key: key);

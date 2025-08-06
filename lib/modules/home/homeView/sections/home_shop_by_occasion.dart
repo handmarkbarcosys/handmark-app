@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:handmark_customer_app/helpers/app_values.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
-import 'package:handmark_customer_app/home/sections/product_card.dart';
+import 'package:handmark_customer_app/modules/home/homeView/sections/product_card.dart';
 
 import 'home_trending_product_card.dart';
 

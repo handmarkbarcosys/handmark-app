@@ -118,7 +118,7 @@ class OtpController extends GetxController {
   }
 
   Future<void> verifyOtp() async {
-    Get.offAllNamed(AppRoutes.home);
+    Get.offAllNamed(AppRoutes.mainTab);
     return;
     if (otp.value.length != 4) {
       Get.snackbar(

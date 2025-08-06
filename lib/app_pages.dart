@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/modules/mainTab/main_tab_binding.dart';
 import 'app_routes.dart';
 import 'modules/onboarding/splash/splash_binding.dart';
 import 'modules/onboarding/splash/splash_view.dart';
@@ -8,8 +9,11 @@ import 'modules/onboarding/login/login_binding.dart';
 import 'modules/onboarding/login/login_view.dart';
 import 'modules/onboarding/otp/otp_binding.dart';
 import 'modules/onboarding/otp/otp_view.dart';
-import 'home/home_binding.dart';
-import 'home/home_view.dart';
+import 'modules/home/homeView/home_binding.dart';
+import 'modules/home/homeView/home_view.dart';
+import 'modules/mainTab/main_tab.dart';
+import 'modules/home/notifications/notifications_binding.dart';
+import 'modules/home/notifications/notifications_view.dart';
 
 class AppPages {
   static final pages = [
@@ -35,8 +39,18 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.home,
-      page: () => const HomeView(),
+      page: () => const MainTabView(),
       binding: HomeBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.mainTab,
+      page: () => const MainTabView(),
+      binding: MainTabBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.notifications,
+      page: () => const NotificationsView(),
+      binding: NotificationsBinding(),
     ),
   ];
 }

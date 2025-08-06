@@ -55,4 +55,38 @@ class AppSvg {
 
   static SvgPicture tabWhatApp =
       SvgPicture.asset(AppAssets.tabWhatApp, height: 22, width: 22);
+
+//Side Menu
+  static SvgPicture sideMenuAccount =
+      SvgPicture.asset(AppAssets.sideMenuAccount, height: 25, width: 25);
+  static SvgPicture sideMenuOrder =
+      SvgPicture.asset(AppAssets.sideMenuOrder, height: 25, width: 25);
+  static SvgPicture sideMenuPassword =
+      SvgPicture.asset(AppAssets.sideMenuPassword, height: 25, width: 25);
+  static SvgPicture sideMenuSetting =
+      SvgPicture.asset(AppAssets.sideMenuSetting, height: 25, width: 25);
+  static SvgPicture sideMenuWallet =
+      SvgPicture.asset(AppAssets.sideMenuWallet, height: 25, width: 25);
+  static SvgPicture sideMenuWishlist =
+      SvgPicture.asset(AppAssets.sideMenuWishlist, height: 25, width: 25);
+  static SvgPicture sideMenuLogOut =
+      SvgPicture.asset(AppAssets.sideMenuLogOut, height: 25, width: 25);
+
+  //Notifications
+  static SvgPicture noNotifications =
+      SvgPicture.asset(AppAssets.noNotifications, height: 100, width: 100);
+  static SvgPicture notificationFlashSaleAlert = SvgPicture.asset(
+      AppAssets.notificationFlashSaleAlert,
+      height: 25,
+      width: 25);
+  static SvgPicture notificationOrderShipped = SvgPicture.asset(
+      AppAssets.notificationOrderShipped,
+      height: 18,
+      width: 22);
+  static SvgPicture notificationProductReview = SvgPicture.asset(
+      AppAssets.notificationProductReview,
+      height: 21,
+      width: 24);
+  static SvgPicture notificationUpi =
+      SvgPicture.asset(AppAssets.notificationUpi, height: 19.3, width: 25);
 }

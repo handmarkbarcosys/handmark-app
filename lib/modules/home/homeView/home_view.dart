@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/helpers/helper.dart';
 import 'home_controller.dart';
 import 'sections/home_app_bar.dart';
 import 'sections/home_search_bar.dart';
@@ -14,12 +15,17 @@ import 'sections/home_shop_by_occasion.dart';
 import 'sections/home_apparel_exclusive.dart';
 
 class HomeView extends GetView<HomeController> {
-  const HomeView({Key? key}) : super(key: key);
+  final VoidCallback? onTapMenu;
+
+  const HomeView({Key? key, this.onTapMenu}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: HomeAppBar(),
+      appBar: HomeAppBar(
+        onTap: onTapMenu,
+      ),
       body: Column(
         children: [
           HomeSearchBar(),
@@ -40,17 +46,6 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
           ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.category), label: 'Categories'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.shopping_cart), label: 'Order'),
-          BottomNavigationBarItem(icon: Icon(Icons.chat), label: 'WhatsApp'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );

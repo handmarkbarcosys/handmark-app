@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Handmark Customer App',
-      initialRoute: AppRoutes.splash, // splash,
+      initialRoute: AppRoutes.mainTab, // splash,
       getPages: AppPages.pages,
     );
   }

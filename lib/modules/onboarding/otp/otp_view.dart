@@ -15,6 +15,7 @@ class OtpView extends GetView<OtpController> {
       appBar: AppBar(
         backgroundColor: AppColors.navigavtionColor,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: CupertinoButton(
           padding: EdgeInsets.zero,
           child: Icon(

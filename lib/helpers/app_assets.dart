@@ -37,4 +37,34 @@ class AppAssets {
   static const String tabOrder = 'assets/home/tab_order.svg';
   static const String tabProfile = 'assets/home/tab_profile.svg';
   static const String tabWhatApp = 'assets/home/tab_what_app.svg';
+
+  //Sizemenu
+  static const String sideMenuClose = 'assets/home/menu_close.png';
+  static const String sideMenuAccount = 'assets/menu/menu_account.svg';
+  static const String sideMenuOrder = 'assets/menu/menu_order.svg';
+  static const String sideMenuPassword = 'assets/menu/menu_password.svg';
+  static const String sideMenuSetting = 'assets/menu/menu_setting.svg';
+  static const String sideMenuWallet = 'assets/menu/menu_wallet.svg';
+  static const String sideMenuWishlist = 'assets/menu/menu_wishlist.svg';
+  static const String sideMenuLogOut = 'assets/menu/menu_log_out.svg';
+
+  //Notifications
+  static const String backArrow = 'assets/notifications/back_arrow.png';
+  static const String noNotifications =
+      'assets/notifications/no_notifications.svg';
+  static const String notificationFlashSaleAlert =
+      'assets/notifications/notification_flash_sale_alert.svg';
+  static const String notificationOrderShipped =
+      'assets/notifications/notification_order_shipped.svg';
+  static const String notificationProductReview =
+      'assets/notifications/notification_product_review.svg';
+  static const String notificationUpi =
+      'assets/notifications/notification_upi.svg';
+  static const String noNotificationsBell =
+      'assets/notifications/no_notifications_bell.png';
+
+  //Category
+  static const String kidsCategory = 'assets/temp/kids_category.png';
+  static const String manCategory = 'assets/temp/man_category.png';
+  static const String womanCategory = 'assets/temp/woman_category.png';
 }
