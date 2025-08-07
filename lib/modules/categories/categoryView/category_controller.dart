@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 
-import '../productSearch/product_search_view.dart';
+import '../../../app_routes.dart';
+import '../../product/productSearch/product_search_view.dart';
 
 class CategoryController extends GetxController {
   var selectedIndex = 0.obs;
@@ -95,6 +96,6 @@ class CategoryController extends GetxController {
 
   Future<void> didTapSubCategory(int index) async {
     final sub = currentSubcategories[index];
-    Get.to(() => ProductSearchView(), arguments: sub['title']);
+    Get.toNamed(AppRoutes.productSearch, arguments: sub['title']);
   }
 }

@@ -132,6 +132,7 @@ class AppValues {
   static const double p129 = 129;
   static const double p130 = 130;
   static const double p148 = 148;
+  static const double p176 = 176;
   static const double p205 = 205;
   static const double p210 = 210;
   static const double p265 = 265;

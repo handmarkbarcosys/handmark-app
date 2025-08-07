@@ -10,6 +10,8 @@ import '../home/homeView/sections/side_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../orders/orders_view.dart';
+
 class MainTabView extends GetView<MainTabController> {
   const MainTabView({Key? key}) : super(key: key);
 
@@ -20,7 +22,8 @@ class MainTabView extends GetView<MainTabController> {
     final List<Widget> pages = [
       HomeView(onTapMenu: () => controller.openDrawer()),
       const CategoryView(),
-      const OrdersView(),
+      OrdersView(onTapMenu: () => controller.openDrawer()),
+      // const OrdersView(),
       const ChatView(),
       const ProfileView(),
     ];
@@ -97,26 +100,26 @@ class MainTabView extends GetView<MainTabController> {
 //   }
 // }
 
-class OrdersView extends StatelessWidget {
-  const OrdersView({Key? key}) : super(key: key);
+// class OrdersView extends StatelessWidget {
+//   const OrdersView({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Orders'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-      ),
-      body: const Center(
-        child: Text(
-          'Orders View',
-          style: TextStyle(fontSize: 24),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text('Orders'),
+//         backgroundColor: Colors.white,
+//         foregroundColor: Colors.black,
+//       ),
+//       body: const Center(
+//         child: Text(
+//           'Orders View',
+//           style: TextStyle(fontSize: 24),
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class ChatView extends StatelessWidget {
   const ChatView({Key? key}) : super(key: key);

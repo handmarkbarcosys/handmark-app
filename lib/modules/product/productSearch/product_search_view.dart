@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/app_text_style.dart';
 import '../../../helpers/helper.dart';
 import '../../home/homeView/sections/product_card.dart';
 import 'product_search_controller.dart';
+import 'view/sort_by_bottom_sheet.dart';
 
 class ProductSearchView extends GetView<ProductSearchController> {
   @override
@@ -79,15 +81,25 @@ class ProductSearchView extends GetView<ProductSearchController> {
                     ),
                   ],
                 ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppSvg.sortProduct,
-                    SizedBox(height: 4),
-                    Text('Sort By',
-                        style: AppTextStyle.interFont(AppValues.f14,
-                            color: AppColors.textPrimaryColor)),
-                  ],
+                GestureDetector(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppSvg.sortProduct,
+                      SizedBox(height: 4),
+                      Text('Sort By',
+                          style: AppTextStyle.interFont(AppValues.f14,
+                              color: AppColors.textPrimaryColor)),
+                    ],
+                  ),
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) => SortByBottomSheet(),
+                    );
+                  },
                 ),
               ],
             ),

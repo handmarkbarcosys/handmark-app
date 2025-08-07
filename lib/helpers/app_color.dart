@@ -15,12 +15,16 @@ class AppColors {
   static final Color neutralGrey700 = hexToColor('#1F2937');
   static final Color neutralGrey400 = hexToColor('#9CA3AF');
   static final Color neutralGrey500 = hexToColor('#6B7280');
+  static final Color neutralGrey200 = hexToColor('#E5E7EB');
+
   static final Color hex8F959E = hexToColor('#8F959E');
   static final Color black100 = hexToColor('#272727');
   static final Color hexBDBDBD = hexToColor('#BDBDBD');
   static final Color hexF7F7F7 = hexToColor('#F7F7F7');
   static final Color hexEDE0D4 = hexToColor('#EDE0D4');
   static final Color hex653B3B = hexToColor('#653B3B');
+  static final Color hexF4F4F4 = hexToColor('#F4F4F4');
+  static final Color hex4B5563 = hexToColor('#4B5563');
 
   static Color hexToColor(String hex) {
     hex = hex.replaceFirst('#', '');

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
-import 'package:handmark_customer_app/modules/categories/productSearch/product_search_binding.dart';
-import 'package:handmark_customer_app/modules/categories/productSearch/product_search_view.dart';
+import 'package:handmark_customer_app/modules/orders/orders_binding.dart';
+import 'package:handmark_customer_app/modules/product/productSearch/product_search_binding.dart';
+import 'package:handmark_customer_app/modules/product/productSearch/product_search_view.dart';
 import 'package:handmark_customer_app/modules/mainTab/main_tab_binding.dart';
 import 'app_routes.dart';
 import 'modules/onboarding/splash/splash_binding.dart';
@@ -16,6 +17,7 @@ import 'modules/home/homeView/home_view.dart';
 import 'modules/mainTab/main_tab.dart';
 import 'modules/home/notifications/notifications_binding.dart';
 import 'modules/home/notifications/notifications_view.dart';
+import 'modules/orders/orders_view.dart';
 
 class AppPages {
   static final pages = [
@@ -58,6 +60,11 @@ class AppPages {
       name: AppRoutes.productSearch,
       page: () => ProductSearchView(),
       binding: ProductSearchBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.orders,
+      page: () => OrdersView(),
+      binding: OrdersBinding(),
     ),
   ];
 }

@@ -68,8 +68,8 @@ class CategoryView extends GetView<CategoryController> {
                                   child: Text(
                                     controller.categories[index],
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: AppValues.f10,
+                                    style: AppTextStyle.interFont(
+                                      AppValues.f10,
                                       color: Colors.black,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -106,22 +106,34 @@ class CategoryView extends GetView<CategoryController> {
                       crossAxisCount: 2,
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 16,
-                      childAspectRatio: 0.8,
+                      childAspectRatio: 0.75,
                     ),
                     itemBuilder: (context, index) {
                       final item = subcategories[index];
                       return GestureDetector(
                         child: Column(
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(
-                                item['image']!,
-                                width: double.infinity,
-                                height: 120,
-                                fit: BoxFit.cover,
+                            AspectRatio(
+                              aspectRatio: 111 / 129,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset(
+                                  item['image']!,
+                                  width: double.infinity,
+                                  // height: 120,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
+                            // ClipRRect(
+                            //   borderRadius: BorderRadius.circular(12),
+                            //   child: Image.asset(
+                            //     item['image']!,
+                            //     width: double.infinity,
+                            //     height: 120,
+                            //     fit: BoxFit.cover,
+                            //   ),
+                            // ),
                             const SizedBox(height: 6),
                             Text(
                               item['title']!,

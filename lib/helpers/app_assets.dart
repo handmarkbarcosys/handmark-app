@@ -35,6 +35,7 @@ class AppAssets {
   static const String sortProduct = 'assets/home/sort_product.svg';
   static const String searchProductEmpty =
       'assets/home/search_product_empty.png';
+  static const String homeBanner = 'assets/temp/home_banner.png';
 
 //Tab
   static const String tabCategories = 'assets/home/tab_categories.svg';
@@ -72,4 +73,11 @@ class AppAssets {
   static const String kidsCategory = 'assets/temp/kids_category.png';
   static const String manCategory = 'assets/temp/man_category.png';
   static const String womanCategory = 'assets/temp/woman_category.png';
+
+  //Order
+  static const String noOrdersFound = 'assets/orders/no_orders.png';
+  static const String orderCancelledLogo =
+      'assets/orders/order_cancelled_logo.png';
+  static const String orderReceivedLogo =
+      'assets/orders/order_received_logo.png';
 }

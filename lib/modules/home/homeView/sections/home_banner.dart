@@ -32,7 +32,7 @@ class HomeBanner extends StatelessWidget {
                       color: AppColors.primaryThemeColor.withOpacity(0.4),
                       borderRadius: BorderRadius.circular(AppValues.r8),
                       image: DecorationImage(
-                        image: AssetImage(AppAssets.splashBgImage),
+                        image: AssetImage(AppAssets.homeBanner),
                         fit: BoxFit.cover,
                       ),
                     ),

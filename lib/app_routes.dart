@@ -7,5 +7,7 @@ abstract class AppRoutes {
   static const mainTab = '/main-tab';
   static const notifications = '/notifications';
   static const productSearch = '/productSearch';
+  static const orders = '/orders';
+
   // Add more routes here as your app grows
 }
