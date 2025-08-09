@@ -80,4 +80,7 @@ class AppAssets {
       'assets/orders/order_cancelled_logo.png';
   static const String orderReceivedLogo =
       'assets/orders/order_received_logo.png';
+  static const String orderFilter = 'assets/orders/order_filter.svg';
+  static const String orderHelp = 'assets/orders/order_help.svg';
+  static const String ratingStarUnfill = 'assets/orders/rating_star_unfill.svg';
 }

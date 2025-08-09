@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:handmark_customer_app/helpers/app_color.dart';
 
-import '../../../helpers/helper.dart';
+import '../../../../helpers/helper.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard({super.key});
@@ -10,6 +10,7 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.symmetric(vertical: AppValues.p15),
       // margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.symmetric(
           horizontal: AppValues.p12, vertical: AppValues.p10),
@@ -28,49 +29,53 @@ class OrderCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// Top Row: Icon, Status & Date
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
+              const SizedBox(width: AppValues.p18),
+              Image.asset(
+                AppAssets.orderReceivedLogo,
+                width: AppValues.p28,
+                fit: BoxFit.fitWidth,
+              ),
+              // const Icon(Icons.local_shipping, color: Colors.blue),
+              const SizedBox(width: AppValues.p7),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(width: AppValues.p18),
-                  Image.asset(
-                    AppAssets.orderReceivedLogo,
-                    width: AppValues.p28,
-                    fit: BoxFit.fitWidth,
+                  Text(
+                    'Order Received',
+                    style: AppTextStyle.interFont(
+                      AppValues.f14,
+                      color: AppColors.text,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                  // const Icon(Icons.local_shipping, color: Colors.blue),
-                  const SizedBox(width: AppValues.p7),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Order Received',
-                        style: AppTextStyle.interFont(
-                          AppValues.f14,
-                          color: AppColors.text,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      const SizedBox(height: 1),
-                      Text(
-                        '21 March 2025',
-                        style: AppTextStyle.interFont(
-                          AppValues.f10,
-                          color: AppColors.hex696969,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 1),
+                  Text(
+                    '21 March 2025',
+                    style: AppTextStyle.interFont(
+                      AppValues.f10,
+                      color: AppColors.hex696969,
+                    ),
                   ),
                 ],
               ),
+              Spacer(),
               const Padding(
                   padding: EdgeInsets.only(right: AppValues.p12),
                   child: Icon(Icons.arrow_forward_ios_rounded, size: 16)),
+              //   ],
+              // ),
+              // const Padding(
+              //     padding: EdgeInsets.only(right: AppValues.p12),
+              //     child: Icon(Icons.arrow_forward_ios_rounded, size: 16)),
             ],
           ),
           Container(
-            padding: EdgeInsets.only(top: AppValues.p5, bottom: AppValues.p9),
+            padding: EdgeInsets.only(top: AppValues.p10, bottom: AppValues.p10),
             child: Container(
               color: AppColors.neutralGrey200,
               height: 0.5,
@@ -181,7 +186,7 @@ class OrderCard extends StatelessWidget {
 
           // const SizedBox(height: 16),
           Container(
-            padding: EdgeInsets.only(top: AppValues.p10, bottom: AppValues.p9),
+            padding: EdgeInsets.only(top: AppValues.p13, bottom: AppValues.p12),
             child: Container(
               color: AppColors.neutralGrey200,
               height: 0.5,
@@ -231,7 +236,11 @@ class OrderCard extends StatelessWidget {
                 ),
               ),
             ],
-          )
+          ),
+
+          // SizedBox(
+          //   height: AppValues.p15,
+          // )
         ],
       ),
     );

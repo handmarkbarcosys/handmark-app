@@ -98,4 +98,13 @@ class AppSvg {
       width: 24);
   static SvgPicture notificationUpi =
       SvgPicture.asset(AppAssets.notificationUpi, height: 19.3, width: 25);
+
+  static SvgPicture orderFilter =
+      SvgPicture.asset(AppAssets.orderFilter, height: 12, width: 12);
+
+  static SvgPicture orderHelp =
+      SvgPicture.asset(AppAssets.orderHelp, height: 14, width: 14);
+
+  static SvgPicture ratingStarUnfill =
+      SvgPicture.asset(AppAssets.ratingStarUnfill, height: 16, width: 16);
 }

@@ -39,7 +39,9 @@ class HomeView extends GetView<HomeController> {
                   HomeFromHeartland(),
                   HomeExclusives(),
                   HomeDealOfDay(),
-                  HomeTrending(),
+                  HomeTrending(
+                    sectionTitle: "Top Top Trending",
+                  ),
                   HomeShopByOccasion(),
                   HomeApparelExclusive(),
                 ],

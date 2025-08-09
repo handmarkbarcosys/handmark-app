@@ -25,6 +25,7 @@ class AppColors {
   static final Color hex653B3B = hexToColor('#653B3B');
   static final Color hexF4F4F4 = hexToColor('#F4F4F4');
   static final Color hex4B5563 = hexToColor('#4B5563');
+  static final Color hexEFF6FF = hexToColor('#EFF6FF');
 
   static Color hexToColor(String hex) {
     hex = hex.replaceFirst('#', '');

@@ -1,7 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import '../../helpers/helper.dart';
+import 'package:handmark_customer_app/app_pages.dart';
+import 'package:handmark_customer_app/app_routes.dart';
+import 'package:handmark_customer_app/modules/orders/orderList/view/order_filter_view.dart';
+import '../../../helpers/helper.dart';
 import 'orders_controller.dart';
 import 'view/order_card.dart';
 
@@ -55,11 +59,44 @@ class OrdersView extends GetView<OrdersController> {
         //   ),
         // ),
         centerTitle: false,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 12),
-            child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
-          )
+        actions: [
+          GestureDetector(
+            child: Container(
+              height: AppValues.r27,
+              padding: EdgeInsets.only(left: AppValues.p5),
+              margin: EdgeInsets.only(right: AppValues.p24),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(AppValues.r5),
+                border: Border.all(color: AppColors.primaryThemeColor),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    'Filter',
+                    style: AppTextStyle.interFont(
+                      AppValues.f12,
+                      color: AppColors.hex653B3B,
+                    ),
+                  ),
+                  SizedBox(
+                      width: AppValues.r27,
+                      child: Center(child: AppSvg.orderFilter)),
+                ],
+              ),
+            ),
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (context) => OrderFilterBottomSheet(),
+              );
+            },
+          ),
+          // Padding(
+          //   padding: EdgeInsets.only(right: 12),
+          //   child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
+          // )
         ],
       ),
       body: _buildBody(),
@@ -72,7 +109,7 @@ class OrdersView extends GetView<OrdersController> {
         return _buildEmptyState();
       }
 
-      return _buildProductsList();
+      return _buildOrderList();
     });
   }
 
@@ -142,7 +179,7 @@ class OrdersView extends GetView<OrdersController> {
     );
   }
 
-  Widget _buildProductsList() {
+  Widget _buildOrderList() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -176,7 +213,12 @@ class OrdersView extends GetView<OrdersController> {
             padding: const EdgeInsets.symmetric(horizontal: AppValues.p24),
             itemCount: 5,
             itemBuilder: (context, index) {
-              return const OrderCard();
+              return GestureDetector(
+                child: OrderCard(),
+                onTap: () {
+                  Get.toNamed(AppRoutes.orderDetails);
+                },
+              );
             },
           ),
         ),

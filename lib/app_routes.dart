@@ -8,6 +8,8 @@ abstract class AppRoutes {
   static const notifications = '/notifications';
   static const productSearch = '/productSearch';
   static const orders = '/orders';
+  static const orderDetails = '/orderDetails';
+  static const trackOrder = '/trackOrder';
 
   // Add more routes here as your app grows
 }

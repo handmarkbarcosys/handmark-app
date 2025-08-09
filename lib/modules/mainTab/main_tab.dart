@@ -10,7 +10,7 @@ import '../home/homeView/sections/side_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../orders/orders_view.dart';
+import '../orders/orderList/orders_view.dart';
 
 class MainTabView extends GetView<MainTabController> {
   const MainTabView({Key? key}) : super(key: key);

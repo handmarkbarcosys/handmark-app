@@ -3,7 +3,9 @@ import 'package:handmark_customer_app/helpers/helper.dart';
 import 'package:handmark_customer_app/modules/home/homeView/sections/home_trending_product_card.dart';
 
 class HomeTrending extends StatelessWidget {
-  const HomeTrending({Key? key}) : super(key: key);
+  final String? sectionTitle;
+
+  const HomeTrending({Key? key, required this.sectionTitle}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class HomeTrending extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Top Trending',
+              Text(sectionTitle ?? "",
                   style: AppTextStyle.interFont(AppValues.f16,
                       color: AppColors.textPrimaryColor,
                       fontWeight: FontWeight.w600)),
