@@ -107,4 +107,53 @@ class AppSvg {
 
   static SvgPicture ratingStarUnfill =
       SvgPicture.asset(AppAssets.ratingStarUnfill, height: 16, width: 16);
+
+  static SvgPicture orderStatusDelivered =
+      SvgPicture.asset(AppAssets.orderStatusDelivered, height: 22, width: 23);
+
+  static SvgPicture orderStatusInProgress =
+      SvgPicture.asset(AppAssets.orderStatusInProgress, height: 22, width: 22);
+
+  static SvgPicture orderStatusPlaced =
+      SvgPicture.asset(AppAssets.orderStatusPlaced, height: 22, width: 22);
+
+  static SvgPicture orderStatusShipped =
+      SvgPicture.asset(AppAssets.orderStatusShipped, height: 22, width: 17);
+
+//Product Details
+  static SvgPicture productDetailCodAvailable = SvgPicture.asset(
+      AppAssets.productDetailCodAvailable,
+      height: 14,
+      width: 20);
+
+  static SvgPicture productDetailExchangeReturn = SvgPicture.asset(
+      AppAssets.productDetailExchangeReturn,
+      height: 16,
+      width: 16);
+
+  static SvgPicture productDetailGetItBuy = SvgPicture.asset(
+      AppAssets.productDetailGetItBuy,
+      height: 16.52,
+      width: 15);
+
+  static SvgPicture productDetailAddToCart = SvgPicture.asset(
+      AppAssets.productDetailAddToCart,
+      height: 18.75,
+      width: 18.31);
+
+  static SvgPicture productDetailShareIcon =
+      SvgPicture.asset(AppAssets.productDetailShareIcon, height: 24, width: 24);
+
+  static SvgPicture productDetailUnlikeIcon = SvgPicture.asset(
+      AppAssets.productDetailUnlikeIcon,
+      height: 24,
+      width: 24);
+
+  static SvgPicture productDetailCartIcon = SvgPicture.asset(
+      AppAssets.productDetailCartIcon,
+      height: 16.35,
+      width: 16.71);
+
+  static SvgPicture productDetailBackArrow =
+      SvgPicture.asset(AppAssets.productDetailBackArrow, height: 24, width: 24);
 }

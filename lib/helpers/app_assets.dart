@@ -83,4 +83,43 @@ class AppAssets {
   static const String orderFilter = 'assets/orders/order_filter.svg';
   static const String orderHelp = 'assets/orders/order_help.svg';
   static const String ratingStarUnfill = 'assets/orders/rating_star_unfill.svg';
+
+  //Track Order
+  static const String orderStatusDelivered =
+      'assets/orders/order_status_delivered.svg';
+  static const String orderStatusInProgress =
+      'assets/orders/order_status_inProgress.svg';
+  static const String orderStatusPlaced =
+      'assets/orders/order_status_placed.svg';
+  static const String orderStatusShipped =
+      'assets/orders/order_status_shipped.svg';
+
+  //Product Details
+  static const String productDetailsImage =
+      'assets/temp/product_details_image.png';
+
+  static const String productDetailCodAvailable =
+      'assets/productDetails/product_detail_cod_available.svg';
+  static const String productDetailExchangeReturn =
+      'assets/productDetails/product_detail_exchange_return.svg';
+  static const String productDetailGetItBuy =
+      'assets/productDetails/product_detail_get_it_by.svg';
+
+  static const String productDetailAddToCart =
+      'assets/productDetails/product_detail_add_to_cart.svg';
+
+  static const String productDetailTopNavBgImage =
+      'assets/productDetails/prroduct_detail_top_bg.png';
+
+  static const String productDetailShareIcon =
+      'assets/productDetails/product_detail_share.svg';
+
+  static const String productDetailUnlikeIcon =
+      'assets/productDetails/product_detail_unlike.svg';
+
+  static const String productDetailCartIcon =
+      'assets/productDetails/product_detail_cart.svg';
+
+  static const String productDetailBackArrow =
+      'assets/productDetails/product_detail_back_arrow.svg';
 }

@@ -89,7 +89,8 @@ class ProductSearchView extends GetView<ProductSearchController> {
                       SizedBox(height: 4),
                       Text('Sort By',
                           style: AppTextStyle.interFont(AppValues.f14,
-                              color: AppColors.textPrimaryColor)),
+                              color: AppColors.textPrimaryColor,
+                              fontWeight: FontWeight.normal)),
                     ],
                   ),
                   onTap: () {

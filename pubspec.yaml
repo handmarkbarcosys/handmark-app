@@ -72,6 +72,7 @@ flutter:
     - assets/menu/
     - assets/temp/
     - assets/orders/
+    - assets/productDetails/
     
 
   fonts:

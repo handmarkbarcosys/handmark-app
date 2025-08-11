@@ -4,6 +4,8 @@ import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_
 import 'package:handmark_customer_app/modules/orders/orderList/orders_binding.dart';
 import 'package:handmark_customer_app/modules/orders/trackOrder/track_order_binding.dart';
 import 'package:handmark_customer_app/modules/orders/trackOrder/track_order_view.dart';
+import 'package:handmark_customer_app/modules/product/productDetails/product_details_binding.dart';
+import 'package:handmark_customer_app/modules/product/productDetails/product_details_view.dart';
 import 'package:handmark_customer_app/modules/product/productSearch/product_search_binding.dart';
 import 'package:handmark_customer_app/modules/product/productSearch/product_search_view.dart';
 import 'package:handmark_customer_app/modules/mainTab/main_tab_binding.dart';
@@ -79,6 +81,11 @@ class AppPages {
       name: AppRoutes.trackOrder,
       page: () => TrackOrderView(),
       binding: TrackOrderBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.productDetails,
+      page: () => ProductDetailsView(),
+      binding: ProductDetailsBinding(),
     ),
   ];
 }
