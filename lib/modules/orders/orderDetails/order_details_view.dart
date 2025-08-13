@@ -110,7 +110,11 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
             _buildOrderStatusWithDate(),
             const SizedBox(height: AppValues.p25),
 
-            _buildRatingOrder(),
+            _buildRatingOrder(
+              onTap: () {
+                Get.toNamed(AppRoutes.writeReview);
+              },
+            ),
             const SizedBox(height: AppValues.p25),
 
             _buildOrderActions(
@@ -429,59 +433,62 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
     );
   }
 
-  Widget _buildRatingOrder() {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppValues.p22,
-        vertical: AppValues.p25,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppValues.p8),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.hex4B5563.withOpacity(0.06),
-            blurRadius: AppValues.p16,
-            offset: Offset(0, AppValues.p8),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Rate Order',
-            style: AppTextStyle.interFont(
-              AppValues.f16,
-              color: AppColors.text,
-              fontWeight: FontWeight.w500,
+  Widget _buildRatingOrder({required VoidCallback onTap}) {
+    return GestureDetector(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppValues.p22,
+          vertical: AppValues.p25,
+        ),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(AppValues.p8),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.hex4B5563.withOpacity(0.06),
+              blurRadius: AppValues.p16,
+              offset: Offset(0, AppValues.p8),
             ),
-          ),
-
-          SizedBox(
-            height: AppValues.p7,
-          ),
-
-          Row(
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(5, (index) {
-                  return Padding(
-                    padding: EdgeInsets.only(right: AppValues.p11),
-                    child: AppSvg.ratingStarUnfill,
-                  );
-                }),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Rate Order',
+              style: AppTextStyle.interFont(
+                AppValues.f16,
+                color: AppColors.text,
+                fontWeight: FontWeight.w500,
               ),
-              Spacer()
-            ],
-          ),
+            ),
 
-          // SizedBox(
-          //   height: AppValues.p15,
-          // )
-        ],
+            SizedBox(
+              height: AppValues.p7,
+            ),
+
+            Row(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(5, (index) {
+                    return Padding(
+                      padding: EdgeInsets.only(right: AppValues.p11),
+                      child: AppSvg.ratingStarUnfill,
+                    );
+                  }),
+                ),
+                Spacer()
+              ],
+            ),
+
+            // SizedBox(
+            //   height: AppValues.p15,
+            // )
+          ],
+        ),
       ),
+      onTap: onTap,
     );
   }
 }

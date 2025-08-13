@@ -11,6 +11,8 @@ abstract class AppRoutes {
   static const orderDetails = '/orderDetails';
   static const trackOrder = '/trackOrder';
   static const productDetails = '/productDetails';
+  static const reviewsList = '/reviewsList';
+  static const writeReview = '/writeReview';
 
   // Add more routes here as your app grows
 }

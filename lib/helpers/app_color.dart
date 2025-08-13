@@ -27,10 +27,30 @@ class AppColors {
   static final Color hex4B5563 = hexToColor('#4B5563');
   static final Color hexEFF6FF = hexToColor('#EFF6FF');
   static final Color hexF59E0B = hexToColor('#F59E0B');
+  static final Color hex1D1E20 = hexToColor('#1D1E20');
+  static final Color hexF3F4F6 = hexToColor('#F3F4F6');
 
   static Color hexToColor(String hex) {
     hex = hex.replaceFirst('#', '');
     if (hex.length == 6) hex = 'FF$hex';
     return Color(int.parse(hex, radix: 16));
   }
+
+  static const MaterialColor myColor = MaterialColor(
+    _myPrimaryValue,
+    <int, Color>{
+      50: const Color(_myPrimaryValue),
+      100: const Color(_myPrimaryValue),
+      200: const Color(_myPrimaryValue),
+      300: const Color(_myPrimaryValue),
+      400: const Color(_myPrimaryValue),
+      500: const Color(_myPrimaryValue),
+      600: const Color(_myPrimaryValue),
+      700: const Color(_myPrimaryValue),
+      800: const Color(_myPrimaryValue),
+      900: const Color(_myPrimaryValue),
+    },
+  );
+
+  static const int _myPrimaryValue = 0xFFF182E58;
 }

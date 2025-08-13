@@ -122,4 +122,16 @@ class AppAssets {
 
   static const String productDetailBackArrow =
       'assets/productDetails/product_detail_back_arrow.svg';
+
+  static const String addReviewEmptyStar =
+      'assets/addReviews/add_review_empty_star.png';
+  static const String addReviewFilledStar =
+      'assets/addReviews/add_review_filled_star.png';
+  static const String addReview = 'assets/addReviews/add_review.svg';
+  static const String reviewDateTiem = 'assets/addReviews/review_date_time.svg';
+
+  static const String writeReviewEmmptyStar =
+      'assets/addReviews/write_review_empty_star.svg';
+  static const String writeReviewFilledStar =
+      'assets/addReviews/write_review_filled_star.svg';
 }

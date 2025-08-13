@@ -9,6 +9,10 @@ import 'package:handmark_customer_app/modules/product/productDetails/product_det
 import 'package:handmark_customer_app/modules/product/productSearch/product_search_binding.dart';
 import 'package:handmark_customer_app/modules/product/productSearch/product_search_view.dart';
 import 'package:handmark_customer_app/modules/mainTab/main_tab_binding.dart';
+import 'package:handmark_customer_app/modules/product/reviewsList/reviews_list_binding.dart';
+import 'package:handmark_customer_app/modules/product/reviewsList/reviews_list_view.dart';
+import 'package:handmark_customer_app/modules/product/writeReview/write_review_binding.dart';
+import 'package:handmark_customer_app/modules/product/writeReview/write_review_view.dart';
 import 'app_routes.dart';
 import 'modules/onboarding/splash/splash_binding.dart';
 import 'modules/onboarding/splash/splash_view.dart';
@@ -26,6 +30,8 @@ import 'modules/home/notifications/notifications_view.dart';
 import 'modules/orders/orderList/orders_view.dart';
 
 class AppPages {
+  static const initial = AppRoutes.orderDetails;
+
   static final pages = [
     GetPage(
       name: AppRoutes.splash,
@@ -86,6 +92,16 @@ class AppPages {
       name: AppRoutes.productDetails,
       page: () => ProductDetailsView(),
       binding: ProductDetailsBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.reviewsList,
+      page: () => ReviewsListView(),
+      binding: ReviewsListBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.writeReview,
+      page: () => WriteReviewView(),
+      binding: WriteReviewBinding(),
     ),
   ];
 }

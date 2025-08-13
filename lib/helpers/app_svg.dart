@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 
@@ -156,4 +158,24 @@ class AppSvg {
 
   static SvgPicture productDetailBackArrow =
       SvgPicture.asset(AppAssets.productDetailBackArrow, height: 24, width: 24);
+
+  static SvgPicture addReview =
+      SvgPicture.asset(AppAssets.addReview, height: 12, width: 12);
+
+  static SvgPicture reviewDateTiem =
+      SvgPicture.asset(AppAssets.reviewDateTiem, height: 15, width: 15);
+
+  static SvgPicture writeReviewEmmptyStar =
+      SvgPicture.asset(AppAssets.writeReviewEmmptyStar, height: 20, width: 20);
+
+  static SvgPicture writeReviewEmmptyStarWithColor(Color color) =>
+      SvgPicture.asset(
+        AppAssets.writeReviewEmmptyStar,
+        height: 20,
+        width: 20,
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      );
+
+  static SvgPicture writeReviewFilledStar =
+      SvgPicture.asset(AppAssets.writeReviewFilledStar, height: 20, width: 20);
 }
