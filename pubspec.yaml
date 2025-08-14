@@ -81,6 +81,7 @@ flutter:
     - assets/orders/
     - assets/productDetails/
     - assets/addReviews/
+    - assets/cart/
     
 
   fonts:

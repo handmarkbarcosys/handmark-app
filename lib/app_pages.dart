@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/modules/cart/myCart/my_cart_binding.dart';
+import 'package:handmark_customer_app/modules/cart/myCart/my_cart_view.dart';
 import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_binding.dart';
 import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_view.dart';
 import 'package:handmark_customer_app/modules/orders/orderList/orders_binding.dart';
@@ -30,7 +32,7 @@ import 'modules/home/notifications/notifications_view.dart';
 import 'modules/orders/orderList/orders_view.dart';
 
 class AppPages {
-  static const initial = AppRoutes.orderDetails;
+  static const initial = AppRoutes.myCart;
 
   static final pages = [
     GetPage(
@@ -102,6 +104,11 @@ class AppPages {
       name: AppRoutes.writeReview,
       page: () => WriteReviewView(),
       binding: WriteReviewBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.myCart,
+      page: () => MyCartView(),
+      binding: MyCartBinding(),
     ),
   ];
 }

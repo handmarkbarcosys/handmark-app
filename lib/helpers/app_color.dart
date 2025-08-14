@@ -29,6 +29,7 @@ class AppColors {
   static final Color hexF59E0B = hexToColor('#F59E0B');
   static final Color hex1D1E20 = hexToColor('#1D1E20');
   static final Color hexF3F4F6 = hexToColor('#F3F4F6');
+  static final Color hexEE4D2D = hexToColor('#EE4D2D'); //red
 
   static Color hexToColor(String hex) {
     hex = hex.replaceFirst('#', '');
@@ -52,5 +53,5 @@ class AppColors {
     },
   );
 
-  static const int _myPrimaryValue = 0xFFF182E58;
+  static const int _myPrimaryValue = 0xFF7D6139;
 }

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/app_routes.dart';
 import 'package:handmark_customer_app/helpers/app_values.dart';
 import 'package:handmark_customer_app/modules/home/homeView/sections/home_trending.dart';
 import 'package:handmark_customer_app/modules/product/productDetails/view/product_rating_view.dart';
@@ -150,18 +151,20 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
   }
 
   Widget _buildNavAction(Widget icon) {
-    return Container(
-      // margin: const EdgeInsets.symmetric(vertical: 8), // centers vertically
-      height: AppValues.p36,
-      width: AppValues.p36,
-      decoration: BoxDecoration(
-        // color: Colors.red,
-        image: DecorationImage(
-          image: AssetImage(AppAssets.productDetailTopNavBgImage),
-          fit: BoxFit.cover,
+    return Center(
+      child: Container(
+        // margin: const EdgeInsets.symmetric(vertical: 8), // centers vertically
+        height: AppValues.p36,
+        width: AppValues.p36,
+        decoration: BoxDecoration(
+          // color: Colors.red,
+          image: DecorationImage(
+            image: AssetImage(AppAssets.productDetailTopNavBgImage),
+            fit: BoxFit.cover,
+          ),
         ),
+        child: Center(child: icon),
       ),
-      child: Center(child: icon),
     );
   }
 
@@ -789,26 +792,31 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             color: AppColors.neutralGrey200,
             height: 0.5,
           ),
-          Container(
-            height: AppValues.p56,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'View All 76 Reviews',
-                  style: AppTextStyle.interFont(
-                    AppValues.f12,
-                    color: AppColors.primaryThemeColor,
-                    fontWeight: FontWeight.w500,
+          GestureDetector(
+            child: Container(
+              height: AppValues.p56,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'View All 76 Reviews',
+                    style: AppTextStyle.interFont(
+                      AppValues.f12,
+                      color: AppColors.primaryThemeColor,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  color: AppColors.primaryThemeColor,
-                  size: 12,
-                )
-              ],
+                  Icon(
+                    Icons.chevron_right,
+                    color: AppColors.primaryThemeColor,
+                    size: 12,
+                  )
+                ],
+              ),
             ),
+            onTap: () {
+              Get.toNamed(AppRoutes.reviewsList);
+            },
           )
         ],
       ),

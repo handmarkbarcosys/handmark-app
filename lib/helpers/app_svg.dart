@@ -178,4 +178,17 @@ class AppSvg {
 
   static SvgPicture writeReviewFilledStar =
       SvgPicture.asset(AppAssets.writeReviewFilledStar, height: 20, width: 20);
+
+  //Cart
+  static SvgPicture cartMminus =
+      SvgPicture.asset(AppAssets.cartMminus, height: 1, width: 10);
+
+  static SvgPicture cartPlus =
+      SvgPicture.asset(AppAssets.cartPlus, height: 10, width: 10);
+
+  static SvgPicture cartReomveProduct =
+      SvgPicture.asset(AppAssets.cartReomveProduct, height: 17, width: 17);
+
+  static SvgPicture cartSizeDropDown =
+      SvgPicture.asset(AppAssets.cartSizeDropDown, height: 5, width: 9);
 }

@@ -134,4 +134,11 @@ class AppAssets {
       'assets/addReviews/write_review_empty_star.svg';
   static const String writeReviewFilledStar =
       'assets/addReviews/write_review_filled_star.svg';
+
+  //Cart
+  static const String cartApplyCoupon = 'assets/cart/cart_apply_coupon.png';
+  static const String cartMminus = 'assets/cart/cart_minus.svg';
+  static const String cartPlus = 'assets/cart/cart_plus.svg';
+  static const String cartReomveProduct = 'assets/cart/cart_remove_product.svg';
+  static const String cartSizeDropDown = 'assets/cart/size_drop_down.svg';
 }

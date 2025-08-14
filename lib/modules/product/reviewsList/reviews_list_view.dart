@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/app_pages.dart';
+import 'package:handmark_customer_app/app_routes.dart';
 import 'package:handmark_customer_app/modules/home/homeView/sections/home_app_bar.dart';
 import 'package:handmark_customer_app/modules/product/reviewsList/view/review_list_card.dart';
 
@@ -82,7 +84,7 @@ class ReviewsListView extends GetView<ReviewsListController> {
                     ),
                   ),
                   onTap: () {
-                    print("Change Address Tapped");
+                    Get.toNamed(AppRoutes.writeReview);
                   },
                 ),
               ],
