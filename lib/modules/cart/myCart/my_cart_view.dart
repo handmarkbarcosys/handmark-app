@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/models/product.dart';
 
 import '../../../helpers/app_common_app_bar.dart';
 import '../../../helpers/helper.dart';
@@ -25,14 +27,27 @@ class MyCartView extends GetView<MyCartController> {
         );
       }
 
+      if (controller.cartItems.isEmpty) {
+        return _buildEmptyState();
+      }
+
       return SingleChildScrollView(
         padding: EdgeInsets.symmetric(
             horizontal: AppValues.p24, vertical: AppValues.p7),
         child: Column(
           children: [
             _buildDeliverAddressCard(),
-            _buildProductListCard(),
-            _buildProductListCard(),
+            ListView.builder(
+              shrinkWrap: true,
+              itemCount: controller.cartItems.length,
+              itemBuilder: (context, index) {
+                final product = controller.cartItems[index];
+                return _buildProductListCard(product);
+              },
+            ),
+            SizedBox(
+              height: AppValues.p10,
+            ),
             _buildOrderActions(
               labelName: 'Apply Coupon',
               onTap: () {},
@@ -47,9 +62,74 @@ class MyCartView extends GetView<MyCartController> {
     });
   }
 
+  Widget _buildEmptyState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(AppValues.p25),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Bell icon with vibration lines
+            // AppSvg.noNotifications,
+            Image.asset(
+              AppAssets.noOrdersFound,
+              width: AppValues.p176,
+              fit: BoxFit.fitWidth,
+            ),
+            SizedBox(height: AppValues.p24),
+            Text(
+              'No Products Found!',
+              style: AppTextStyle.interFont(AppValues.f24,
+                  color: AppColors.textPrimaryColor,
+                  fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: AppValues.p11),
+            Text(
+              'Currently you do not have any products in cart. when you\nadd something. It will appear here',
+              textAlign: TextAlign.center,
+              style: AppTextStyle.interFont(
+                AppValues.f14,
+                color: AppColors.hex696969,
+              ),
+            ),
+            SizedBox(height: AppValues.p56),
+            _buildExploreButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExploreButton() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: AppValues.p24),
+      // width: size.width * 0.5,
+      height: AppValues.p50,
+      child: ElevatedButton(
+        onPressed: controller.exploreProducts,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primaryThemeColor,
+          foregroundColor: AppColors.whiteColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppValues.r25),
+          ),
+          elevation: 0,
+        ),
+        child: Text(
+          'Start Shopping',
+          style: AppTextStyle.interFont(
+            AppValues.f16,
+            color: AppColors.whiteColor,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBottoNavigationBar() {
     return Obx(() {
-      if (controller.isLoading.value) {
+      if (controller.isLoading.value || controller.cartItems.isEmpty) {
         return const SizedBox.shrink(); // Empty widget
       }
 
@@ -85,14 +165,14 @@ class MyCartView extends GetView<MyCartController> {
                   ),
                 ),
                 SizedBox(height: AppValues.p6),
-                Text(
-                  '₹2,599',
-                  style: AppTextStyle.interFont(
-                    AppValues.f20,
-                    color: AppColors.text,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                Obx(() => Text(
+                      '₹${controller.totalAmountAfterDiscount.toStringAsFixed(2)}', // Use product data
+                      style: AppTextStyle.interFont(
+                        AppValues.f20,
+                        color: AppColors.text,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )),
               ],
             ),
             const Spacer(),
@@ -204,9 +284,7 @@ class MyCartView extends GetView<MyCartController> {
                     ),
                   ),
                 ),
-                onTap: () {
-                  print("Change Address Tapped");
-                },
+                onTap: () => controller.chooseAddressList(),
               ),
             ],
           ),
@@ -216,7 +294,7 @@ class MyCartView extends GetView<MyCartController> {
     );
   }
 
-  Widget _buildProductListCard() {
+  Widget _buildProductListCard(CartProduct product) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: AppValues.p8),
       padding: const EdgeInsets.symmetric(horizontal: AppValues.p12),
@@ -257,7 +335,7 @@ class MyCartView extends GetView<MyCartController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Men Block Print Regular Fit Shirt with Patch Pocket',
+                      product.name,
                       style: AppTextStyle.interFont(
                         AppValues.f14,
                         color: AppColors.primaryThemeColor,
@@ -268,7 +346,7 @@ class MyCartView extends GetView<MyCartController> {
                     Row(
                       children: [
                         Text(
-                          '₹2,699.00',
+                          '₹${product.price.toStringAsFixed(2)}', // Use product data
                           style: AppTextStyle.interFont(
                             AppValues.f14,
                             color: AppColors.text,
@@ -277,7 +355,7 @@ class MyCartView extends GetView<MyCartController> {
                         ),
                         const SizedBox(width: AppValues.p7),
                         Text(
-                          '₹40.25',
+                          '₹${product.originalPrice.toStringAsFixed(2)}', // Use product data
                           style: AppTextStyle.interFont(
                             AppValues.f10,
                             color: AppColors.neutralGrey400,
@@ -286,7 +364,7 @@ class MyCartView extends GetView<MyCartController> {
                         ),
                         const SizedBox(width: AppValues.p5),
                         Text(
-                          '15% OFF',
+                          '${((1 - (product.price / product.originalPrice)) * 100).toStringAsFixed(0)}% OFF',
                           style: AppTextStyle.interFont(
                             AppValues.f10,
                             color: AppColors.primaryThemeColor,
@@ -317,7 +395,7 @@ class MyCartView extends GetView<MyCartController> {
                               ),
                               const SizedBox(width: AppValues.p7),
                               Text(
-                                'L',
+                                product.size,
                                 style: AppTextStyle.interFont(AppValues.f12,
                                     color: AppColors.text,
                                     fontWeight: FontWeight.w600),
@@ -342,23 +420,53 @@ class MyCartView extends GetView<MyCartController> {
                           ),
                           child: Row(
                             children: [
-                              SizedBox(
-                                width: AppValues.p34,
-                                child: Center(
-                                  child: AppSvg.cartMminus,
+                              GestureDetector(
+                                onTap: () =>
+                                    controller.decreaseQuantity(product),
+                                child: Container(
+                                  color: Colors.transparent,
+                                  width: AppValues.p34,
+                                  height: AppValues.p25,
+                                  child: Center(
+                                    child: AppSvg.cartMminus,
+                                  ),
                                 ),
                               ),
-                              Text(
-                                '01',
-                                style: AppTextStyle.interFont(
-                                  AppValues.f12,
-                                  color: AppColors.neutralGrey400,
+                              // Display quantity
+                              // Set a fixed width for the quantity text to prevent jumping
+                              SizedBox(
+                                width: AppValues
+                                    .p25, // Adjust this value as needed
+                                child: Center(
+                                  child: Obx(
+                                    () => Text(
+                                      '${product.quantity.value.toString().padLeft(2, '0')}',
+                                      style: AppTextStyle.interFont(
+                                        AppValues.f12,
+                                        color: AppColors.text,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                              SizedBox(
-                                width: AppValues.p34,
-                                child: Center(
-                                  child: AppSvg.cartPlus,
+
+                              // Text(
+                              //   '01',
+                              //   style: AppTextStyle.interFont(
+                              //     AppValues.f12,
+                              //     color: AppColors.neutralGrey400,
+                              //   ),
+                              // ),
+                              GestureDetector(
+                                onTap: () =>
+                                    controller.increaseQuantity(product),
+                                child: Container(
+                                  color: Colors.transparent,
+                                  width: AppValues.p34,
+                                  height: AppValues.p25,
+                                  child: Center(
+                                    child: AppSvg.cartPlus,
+                                  ),
                                 ),
                               ),
                             ],
@@ -379,6 +487,7 @@ class MyCartView extends GetView<MyCartController> {
             height: 0.5,
           ),
           GestureDetector(
+            onTap: () => controller.showRemoveProductDialog(product),
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: AppValues.p10),
               height: AppValues.p50,
@@ -405,9 +514,6 @@ class MyCartView extends GetView<MyCartController> {
                 ],
               ),
             ),
-            onTap: () {
-              // Get.toNamed(AppRoutes.reviewsList);
-            },
           )
         ],
       ),
@@ -504,16 +610,25 @@ class MyCartView extends GetView<MyCartController> {
               ),
             ),
           ),
-          _buildCartPriceWith(labelNamme: 'Total Price', price: '₹2,699.00'),
-          _buildCartPriceWith(labelNamme: 'Discount ', price: '- ₹120'),
-          _buildCartPriceWith(labelNamme: 'Delivery fee', price: '₹20'),
+          _buildCartPriceWith(
+              labelNamme: 'Total Price',
+              price: '₹${controller.totalPrice.toStringAsFixed(2)}'),
+          _buildCartPriceWith(
+              labelNamme: 'Discount',
+              price: '- ₹${controller.discount.toStringAsFixed(2)}'),
+          _buildCartPriceWith(
+              labelNamme: 'Delivery fee',
+              price: '₹${controller.deliveryCharges.toStringAsFixed(2)}'),
           Container(
             margin: EdgeInsets.symmetric(vertical: AppValues.p5),
             color: AppColors.neutralGrey200,
             height: 0.5,
           ),
           _buildCartPriceWith(
-              labelNamme: 'Total Amount', price: '₹2,599.00', isTotal: true),
+              labelNamme: 'Total Amount',
+              price:
+                  '₹${controller.totalAmountAfterDiscount.toStringAsFixed(2)}',
+              isTotal: true),
           const SizedBox(height: AppValues.p20),
         ],
       ),

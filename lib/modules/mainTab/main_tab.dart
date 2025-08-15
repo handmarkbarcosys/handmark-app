@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../orders/orderList/orders_view.dart';
+import '../whatsApp/whatsapp_view.dart';
 
 class MainTabView extends GetView<MainTabController> {
   const MainTabView({Key? key}) : super(key: key);
@@ -24,7 +25,7 @@ class MainTabView extends GetView<MainTabController> {
       const CategoryView(),
       OrdersView(onTapMenu: () => controller.openDrawer()),
       // const OrdersView(),
-      const ChatView(),
+      const WhatsAppTabView(),
       const ProfileView(),
     ];
 
@@ -121,26 +122,26 @@ class MainTabView extends GetView<MainTabController> {
 //   }
 // }
 
-class ChatView extends StatelessWidget {
-  const ChatView({Key? key}) : super(key: key);
+// class ChatView extends StatelessWidget {
+//   const ChatView({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Chat'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-      ),
-      body: const Center(
-        child: Text(
-          'Chat View',
-          style: TextStyle(fontSize: 24),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text('Chat'),
+//         backgroundColor: Colors.white,
+//         foregroundColor: Colors.black,
+//       ),
+//       body: const Center(
+//         child: Text(
+//           'Chat View',
+//           style: TextStyle(fontSize: 24),
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class ProfileView extends StatelessWidget {
   const ProfileView({Key? key}) : super(key: key);

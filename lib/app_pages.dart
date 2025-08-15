@@ -1,4 +1,8 @@
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/modules/cart/addAddress/add_new_address_binding.dart';
+import 'package:handmark_customer_app/modules/cart/addAddress/add_new_address_view.dart';
+import 'package:handmark_customer_app/modules/cart/addressList/address_list_binding.dart';
+import 'package:handmark_customer_app/modules/cart/addressList/address_list_view.dart';
 import 'package:handmark_customer_app/modules/cart/myCart/my_cart_binding.dart';
 import 'package:handmark_customer_app/modules/cart/myCart/my_cart_view.dart';
 import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_binding.dart';
@@ -32,7 +36,7 @@ import 'modules/home/notifications/notifications_view.dart';
 import 'modules/orders/orderList/orders_view.dart';
 
 class AppPages {
-  static const initial = AppRoutes.myCart;
+  static const initial = AppRoutes.mainTab;
 
   static final pages = [
     GetPage(
@@ -109,6 +113,16 @@ class AppPages {
       name: AppRoutes.myCart,
       page: () => MyCartView(),
       binding: MyCartBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.addressList,
+      page: () => AddressListView(),
+      binding: AddressListBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.addAddress,
+      page: () => AddNewAddressView(),
+      binding: AddNewAddressBinding(),
     ),
   ];
 }

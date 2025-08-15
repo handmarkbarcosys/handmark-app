@@ -141,4 +141,12 @@ class AppAssets {
   static const String cartPlus = 'assets/cart/cart_plus.svg';
   static const String cartReomveProduct = 'assets/cart/cart_remove_product.svg';
   static const String cartSizeDropDown = 'assets/cart/size_drop_down.svg';
+  static const String addressAddedSuccessfully =
+      'assets/cart/address_added_successfully.png';
+
+//WhatsApp Tab
+  static const String whatsAppContactHandMMark =
+      'assets/home/whatsapp_contact_handmark.png';
+
+  static const String handmmarkVerified = 'assets/home/handmark_verified.png';
 }

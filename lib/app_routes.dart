@@ -14,6 +14,8 @@ abstract class AppRoutes {
   static const reviewsList = '/reviewsList';
   static const writeReview = '/writeReview';
   static const myCart = '/myCart';
+  static const addressList = '/addressList';
+  static const addAddress = '/addAddress';
 
   // Add more routes here as your app grows
 }
