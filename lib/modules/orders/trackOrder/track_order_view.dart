@@ -44,38 +44,39 @@ class TrackOrderView extends GetView<TrackOrderController> {
         ),
         centerTitle: false,
         actions: [
-          GestureDetector(
-            child: Container(
-              height: AppValues.r27,
-              padding: EdgeInsets.only(right: AppValues.p5),
-              margin: EdgeInsets.only(right: AppValues.p24),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppValues.r5),
-                border: Border.all(color: AppColors.primaryThemeColor),
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                      width: AppValues.r27,
-                      child: Center(child: AppSvg.orderHelp)),
-                  Text(
-                    'Help',
-                    style: AppTextStyle.interFont(
-                      AppValues.f12,
-                      color: AppColors.hex653B3B,
-                    ),
+          Padding(
+            padding: EdgeInsets.only(right: AppValues.p24),
+            child: Center(
+              child: OutlinedButton(
+                onPressed: () {
+                  // Your onTap logic
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: AppValues.p5),
+                  minimumSize:
+                      Size(0, AppValues.r27), // Sets the minimum height
+                  side: BorderSide(color: AppColors.primaryThemeColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppValues.r5),
                   ),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: AppSvg.orderHelp,
+                    ),
+                    Text(
+                      'Help',
+                      style: AppTextStyle.interFont(
+                        AppValues.f12,
+                        color: AppColors.hex653B3B,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            onTap: () {
-              // showModalBottomSheet(
-              //   context: context,
-              //   isScrollControlled: true,
-              //   backgroundColor: Colors.transparent,
-              //   builder: (context) => OrderFilterBottomSheet(),
-              // );
-            },
           ),
         ],
       ),

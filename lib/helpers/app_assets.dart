@@ -143,10 +143,17 @@ class AppAssets {
   static const String cartSizeDropDown = 'assets/cart/size_drop_down.svg';
   static const String addressAddedSuccessfully =
       'assets/cart/address_added_successfully.png';
+  static const String noCoupons = 'assets/cart/no_coupons.png';
 
 //WhatsApp Tab
   static const String whatsAppContactHandMMark =
       'assets/home/whatsapp_contact_handmark.png';
-
   static const String handmmarkVerified = 'assets/home/handmark_verified.png';
+
+  //Payment Method
+  static const String walletPayment = 'assets/cart/wallet_paymment.png';
+  static const String netBankingPayment = 'assets/cart/net_banking_payment.png';
+  static const String creditPayment = 'assets/cart/credit_payment.png';
+  static const String codPayment = 'assets/cart/cod_payment.png';
+  static const String orderPlacedThankYou = 'assets/cart/order_placed.png';
 }

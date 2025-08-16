@@ -3,8 +3,14 @@ import 'package:handmark_customer_app/modules/cart/addAddress/add_new_address_bi
 import 'package:handmark_customer_app/modules/cart/addAddress/add_new_address_view.dart';
 import 'package:handmark_customer_app/modules/cart/addressList/address_list_binding.dart';
 import 'package:handmark_customer_app/modules/cart/addressList/address_list_view.dart';
+import 'package:handmark_customer_app/modules/cart/couponsList/coupons_list_binding.dart';
+import 'package:handmark_customer_app/modules/cart/couponsList/coupons_list_view.dart';
 import 'package:handmark_customer_app/modules/cart/myCart/my_cart_binding.dart';
 import 'package:handmark_customer_app/modules/cart/myCart/my_cart_view.dart';
+import 'package:handmark_customer_app/modules/cart/orderPlaced/order_placed_binding.dart';
+import 'package:handmark_customer_app/modules/cart/orderPlaced/order_placed_view.dart';
+import 'package:handmark_customer_app/modules/cart/paymentMethod/payment_method_binding.dart';
+import 'package:handmark_customer_app/modules/cart/paymentMethod/payment_method_view.dart';
 import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_binding.dart';
 import 'package:handmark_customer_app/modules/orders/orderDetails/order_details_view.dart';
 import 'package:handmark_customer_app/modules/orders/orderList/orders_binding.dart';
@@ -123,6 +129,21 @@ class AppPages {
       name: AppRoutes.addAddress,
       page: () => AddNewAddressView(),
       binding: AddNewAddressBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.couponsList,
+      page: () => CouponsListView(),
+      binding: CouponsListBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.paymentMethod,
+      page: () => PaymentMethodView(),
+      binding: PaymentMethodBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.orderPlaced,
+      page: () => OrderPlacedView(),
+      binding: OrderPlacedBinding(),
     ),
   ];
 }

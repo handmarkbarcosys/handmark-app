@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/app_text_style.dart';
+import '../../../app_routes.dart';
 import '../../../helpers/helper.dart';
 import '../../home/homeView/sections/product_card.dart';
 import 'product_search_controller.dart';
@@ -49,10 +51,15 @@ class ProductSearchView extends GetView<ProductSearchController> {
         //   ),
         // ),
         centerTitle: false,
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 12),
-            child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
+        actions: [
+          GestureDetector(
+            onTap: () {
+              Get.toNamed(AppRoutes.myCart);
+            },
+            child: Padding(
+              padding: EdgeInsets.only(right: 12),
+              child: Icon(Icons.shopping_cart_outlined, color: Colors.black),
+            ),
           )
         ],
       ),

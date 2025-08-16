@@ -51,11 +51,22 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
         // ),
         // three right buttons
         actions: [
-          _buildNavAction(AppSvg.productDetailUnlikeIcon),
+          _buildNavAction(
+            AppSvg.productDetailUnlikeIcon,
+            didTap: () {},
+          ),
           const SizedBox(width: AppValues.p10),
-          _buildNavAction(AppSvg.productDetailShareIcon),
+          _buildNavAction(
+            AppSvg.productDetailShareIcon,
+            didTap: () {},
+          ),
           const SizedBox(width: AppValues.p10),
-          _buildNavAction(AppSvg.productDetailCartIcon),
+          _buildNavAction(
+            AppSvg.productDetailCartIcon,
+            didTap: () {
+              Get.toNamed(AppRoutes.myCart);
+            },
+          ),
           const SizedBox(width: AppValues.p24),
         ],
       ),
@@ -96,9 +107,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () {
-                  print("Add to cart tapped");
-                },
+                onPressed: controller.didTapAddToCart,
                 icon: AppSvg.productDetailAddToCart,
                 label: Text(
                   'Add to cart',
@@ -122,9 +131,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             const SizedBox(width: AppValues.p31),
             Expanded(
               child: ElevatedButton(
-                onPressed: () {
-                  print("Buy Now tapped");
-                },
+                onPressed: controller.didTapBuyNow,
                 child: Text(
                   'Buy Now',
                   style: AppTextStyle.interFont(
@@ -150,20 +157,23 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
     );
   }
 
-  Widget _buildNavAction(Widget icon) {
+  Widget _buildNavAction(Widget icon, {required VoidCallback didTap}) {
     return Center(
-      child: Container(
-        // margin: const EdgeInsets.symmetric(vertical: 8), // centers vertically
-        height: AppValues.p36,
-        width: AppValues.p36,
-        decoration: BoxDecoration(
-          // color: Colors.red,
-          image: DecorationImage(
-            image: AssetImage(AppAssets.productDetailTopNavBgImage),
-            fit: BoxFit.cover,
+      child: GestureDetector(
+        onTap: didTap,
+        child: Container(
+          // margin: const EdgeInsets.symmetric(vertical: 8), // centers vertically
+          height: AppValues.p36,
+          width: AppValues.p36,
+          decoration: BoxDecoration(
+            // color: Colors.red,
+            image: DecorationImage(
+              image: AssetImage(AppAssets.productDetailTopNavBgImage),
+              fit: BoxFit.cover,
+            ),
           ),
+          child: Center(child: icon),
         ),
-        child: Center(child: icon),
       ),
     );
   }

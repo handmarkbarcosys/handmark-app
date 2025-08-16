@@ -110,54 +110,11 @@ class _TrackOrderStatusScreenState extends State<TrackOrderStatusScreen>
                   ),
                 ],
               ),
-
+              Spacer(),
               _buildOrderStatusIcon(status: statuses[index]["title"]!),
             ],
           );
         }),
-      ),
-    );
-    return Container(
-      color: Colors.red,
-      child: AnimatedBuilder(
-        animation: _animation,
-        builder: (context, _) {
-          return FixedTimeline.tileBuilder(
-            direction: Axis.horizontal,
-            builder: TimelineTileBuilder.connected(
-              connectionDirection: ConnectionDirection.before,
-              itemCount: statuses.length,
-              contentsBuilder: (_, index) => Padding(
-                padding: EdgeInsets.only(left: 8, bottom: AppValues.p30),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(statuses[index]["title"]!,
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 16)),
-                    Text(statuses[index]["time"]!,
-                        style: TextStyle(color: Colors.grey)),
-                  ],
-                ),
-              ),
-              connectorBuilder: (_, index, __) {
-                return SolidLineConnector(
-                  color: index < _animation.value * statuses.length
-                      ? Colors.brown
-                      : Colors.grey.shade400,
-                );
-              },
-              indicatorBuilder: (_, index) {
-                return DotIndicator(
-                  color: index < _animation.value * statuses.length
-                      ? Colors.brown
-                      : Colors.grey.shade400,
-                  size: 20,
-                );
-              },
-            ),
-          );
-        },
       ),
     );
   }
@@ -174,3 +131,49 @@ class _TrackOrderStatusScreenState extends State<TrackOrderStatusScreen>
     }
   }
 }
+
+// FixedTimeline library animation code
+    // return Container(
+    //   color: Colors.red,
+    //   child: AnimatedBuilder(
+    //     animation: _animation,
+    //     builder: (context, _) {
+    //       return FixedTimeline.tileBuilder(
+    //         direction: Axis.horizontal,
+    //         builder: TimelineTileBuilder.connected(
+    //           connectionDirection: ConnectionDirection.before,
+    //           itemCount: statuses.length,
+    //           contentsBuilder: (_, index) => Padding(
+    //             padding: EdgeInsets.only(left: 8, bottom: AppValues.p30),
+    //             child: Column(
+    //               crossAxisAlignment: CrossAxisAlignment.start,
+    //               children: [
+    //                 Text(statuses[index]["title"]!,
+    //                     style: TextStyle(
+    //                         fontWeight: FontWeight.bold, fontSize: 16)),
+    //                 Text(statuses[index]["time"]!,
+    //                     style: TextStyle(color: Colors.grey)),
+    //               ],
+    //             ),
+    //           ),
+    //           connectorBuilder: (_, index, __) {
+    //             return SolidLineConnector(
+    //               color: index < _animation.value * statuses.length
+    //                   ? Colors.brown
+    //                   : Colors.grey.shade400,
+    //             );
+    //           },
+    //           indicatorBuilder: (_, index) {
+    //             return DotIndicator(
+    //               color: index < _animation.value * statuses.length
+    //                   ? Colors.brown
+    //                   : Colors.grey.shade400,
+    //               size: 20,
+    //             );
+    //           },
+    //         ),
+    //       );
+    //     },
+    //   ),
+    // );
+

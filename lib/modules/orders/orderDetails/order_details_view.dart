@@ -46,38 +46,39 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
         ),
         centerTitle: false,
         actions: [
-          GestureDetector(
-            child: Container(
-              height: AppValues.r27,
-              padding: EdgeInsets.only(right: AppValues.p5),
-              margin: EdgeInsets.only(right: AppValues.p24),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppValues.r5),
-                border: Border.all(color: AppColors.primaryThemeColor),
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                      width: AppValues.r27,
-                      child: Center(child: AppSvg.orderHelp)),
-                  Text(
-                    'Help',
-                    style: AppTextStyle.interFont(
-                      AppValues.f12,
-                      color: AppColors.hex653B3B,
-                    ),
+          Padding(
+            padding: EdgeInsets.only(right: AppValues.p24),
+            child: Center(
+              child: OutlinedButton(
+                onPressed: () {
+                  // Your onTap logic
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: AppValues.p5),
+                  minimumSize:
+                      Size(0, AppValues.r27), // Sets the minimum height
+                  side: BorderSide(color: AppColors.primaryThemeColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppValues.r5),
                   ),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: AppSvg.orderHelp,
+                    ),
+                    Text(
+                      'Help',
+                      style: AppTextStyle.interFont(
+                        AppValues.f12,
+                        color: AppColors.hex653B3B,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            onTap: () {
-              // showModalBottomSheet(
-              //   context: context,
-              //   isScrollControlled: true,
-              //   backgroundColor: Colors.transparent,
-              //   builder: (context) => OrderFilterBottomSheet(),
-              // );
-            },
           ),
         ],
       ),
@@ -175,8 +176,21 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          IconButton(
-            icon: Row(
+          // Spacer(),
+          // Use TextButton for a cleaner and more flexible layout
+          TextButton(
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero, // Remove default padding
+              minimumSize: Size.zero, // Make button size fit content
+              tapTargetSize:
+                  MaterialTapTargetSize.shrinkWrap, // Shrink tap target
+            ),
+            onPressed: () {
+              // Your copy logic
+              Get.snackbar("Copied", "Order ID copied to clipboard");
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min, // Ensure Row takes minimal space
               children: [
                 Icon(
                   Icons.copy,
@@ -195,9 +209,6 @@ class OrderDetailsView extends GetView<OrderDetailsController> {
                 ),
               ],
             ),
-            onPressed: () {
-              Get.snackbar("Copied", "Order ID copied to clipboard");
-            },
           ),
         ],
       ),

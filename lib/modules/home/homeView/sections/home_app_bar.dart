@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 import 'package:handmark_customer_app/app_routes.dart';
@@ -50,11 +51,16 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         SizedBox(
           width: 12,
         ),
-        SizedBox(
-          height: 30,
-          width: 30,
-          child: GestureDetector(
-            child: AppSvg.homeCart,
+        GestureDetector(
+          onTap: () {
+            Get.toNamed(AppRoutes.myCart);
+          },
+          child: SizedBox(
+            height: 30,
+            width: 30,
+            child: GestureDetector(
+              child: AppSvg.homeCart,
+            ),
           ),
         ),
         SizedBox(

@@ -48,10 +48,11 @@ class MyCartView extends GetView<MyCartController> {
             SizedBox(
               height: AppValues.p10,
             ),
-            _buildOrderActions(
-              labelName: 'Apply Coupon',
-              onTap: () {},
-            ),
+            _buildCouponApplied(),
+            // _buildOrderActions(
+            //   labelName: 'Apply Coupon',
+            //   onTap: controller.openCouponList,
+            // ),
             _buildPriceDetails(),
             SizedBox(
               height: AppValues.p20,
@@ -177,9 +178,7 @@ class MyCartView extends GetView<MyCartController> {
             ),
             const Spacer(),
             ElevatedButton(
-              onPressed: () {
-                print("Buy Now tapped");
-              },
+              onPressed: controller.continueToPaymentTapped,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryThemeColor,
                 padding: const EdgeInsets.symmetric(horizontal: 43),
@@ -579,6 +578,79 @@ class MyCartView extends GetView<MyCartController> {
       ),
       onTap: onTap,
     );
+  }
+
+  Widget _buildCouponApplied() {
+    return Obx(() {
+      if (controller.appliedCoupon.value == null) {
+        return _buildOrderActions(
+          labelName: 'Apply Coupon',
+          onTap: controller.openCouponList,
+        );
+      }
+      return Container(
+        margin: EdgeInsets.symmetric(vertical: AppValues.p8),
+        padding: const EdgeInsets.symmetric(horizontal: AppValues.p15),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(AppValues.p8),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.hex4B5563.withOpacity(0.06),
+              blurRadius: AppValues.p16,
+              offset: Offset(0, AppValues.p8),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: AppValues.p16),
+              child: Text(
+                'Coupon Applied',
+                style: AppTextStyle.interFont(
+                  AppValues.f16,
+                  color: AppColors.text,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  controller.appliedCoupon.value?.code ?? '',
+                  style: AppTextStyle.interFont(
+                    AppValues.f14,
+                    color: AppColors.text,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                IconButton(
+                    onPressed: controller.removeCoupon,
+                    iconSize: AppValues.p40,
+                    icon: Icon(
+                      Icons.cancel_outlined,
+                      color: AppColors.hex696969,
+                      size: AppValues.p18,
+                    )),
+              ],
+            ),
+            Text(
+              controller.appliedCoupon.value?.description ?? '',
+              maxLines: 2,
+              overflow: TextOverflow.fade,
+              style: AppTextStyle.interFont(
+                AppValues.f12,
+                color: AppColors.hex696969,
+              ),
+            ),
+            const SizedBox(height: AppValues.p20),
+          ],
+        ),
+      );
+    });
   }
 
   Widget _buildPriceDetails() {

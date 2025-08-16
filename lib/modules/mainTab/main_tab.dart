@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../orders/orderList/orders_view.dart';
+import '../profile/profile_view.dart';
 import '../whatsApp/whatsapp_view.dart';
 
 class MainTabView extends GetView<MainTabController> {
@@ -143,23 +144,23 @@ class MainTabView extends GetView<MainTabController> {
 //   }
 // }
 
-class ProfileView extends StatelessWidget {
-  const ProfileView({Key? key}) : super(key: key);
+// class ProfileView extends StatelessWidget {
+//   const ProfileView({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-      ),
-      body: const Center(
-        child: Text(
-          'Profile View',
-          style: TextStyle(fontSize: 24),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title: const Text('Profile'),
+//         backgroundColor: Colors.white,
+//         foregroundColor: Colors.black,
+//       ),
+//       body: const Center(
+//         child: Text(
+//           'Profile View',
+//           style: TextStyle(fontSize: 24),
+//         ),
+//       ),
+//     );
+//   }
+// }

@@ -1,17 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:handmark_customer_app/app_routes.dart';
 import 'package:handmark_customer_app/models/address.dart';
 import 'package:handmark_customer_app/models/product.dart';
 import 'package:handmark_customer_app/modules/cart/addressList/address_list_controller.dart';
 
 import '../../../helpers/helper.dart';
-import '../addressList/address_list_binding.dart';
+import '../../../models/coupon.dart';
 import '../addressList/address_list_view.dart';
 
 class MyCartController extends GetxController {
   final RxBool isLoading = false.obs;
   var cartItems = <CartProduct>[].obs;
+  var appliedCoupon = Rx<Coupon?>(null);
 
   @override
   void onInit() {
@@ -87,6 +89,11 @@ class MyCartController extends GetxController {
         (item) => item.id == product.id && item.size == product.size);
 
     // Show the snackbar notification
+    showSnackBar(message: 'Item Removed from cart');
+  }
+
+  void showSnackBar({required String message}) {
+    // Show the snackbar notification
     Get.snackbar(
       '',
       "",
@@ -97,7 +104,7 @@ class MyCartController extends GetxController {
             width: AppValues.p10,
           ),
           Text(
-            'Item Removed from cart',
+            message,
             style: AppTextStyle.interFont(AppValues.f14,
                 color: AppColors.whiteColor),
           ),
@@ -150,7 +157,7 @@ class MyCartController extends GetxController {
   double get totalPrice => cartItems.fold(
       0, (sum, item) => sum + (item.price * item.quantity.value));
 
-  double get discount => 50;
+  double get discount => appliedCoupon.value != null ? 50 : 0;
   double get deliveryCharges => 30;
 
   double get totalAmountAfterDiscount =>
@@ -192,5 +199,32 @@ class MyCartController extends GetxController {
       // Assuming cartController has a way to update the delivery address
       // For example: controller.updateDeliveryAddress(selectedAddress);
     }
+  }
+
+  void openCouponList() async {
+    final selectedCoupon = await Get.toNamed(AppRoutes.couponsList);
+    if (selectedCoupon != null && selectedCoupon is Coupon) {
+      applyCoupon(selectedCoupon);
+
+      showSnackBar(message: 'Yay, You saved ₹$discount in this order');
+    }
+  }
+
+  // Method to apply a coupon
+  void applyCoupon(Coupon coupon) {
+    appliedCoupon.value = coupon;
+    // You might also want to update your price details here
+    // For example: calculatePriceWithCoupon();
+  }
+
+  // Method to remove a coupon
+  void removeCoupon() {
+    appliedCoupon.value = null;
+    // Recalculate prices
+    // For example: calculatePrice();
+  }
+
+  void continueToPaymentTapped() {
+    Get.toNamed(AppRoutes.paymentMethod, arguments: totalAmountAfterDiscount);
   }
 }

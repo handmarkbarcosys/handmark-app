@@ -16,6 +16,9 @@ abstract class AppRoutes {
   static const myCart = '/myCart';
   static const addressList = '/addressList';
   static const addAddress = '/addAddress';
+  static const couponsList = '/couponsList';
+  static const paymentMethod = '/paymentMethod';
+  static const orderPlaced = '/orderPlaced';
 
   // Add more routes here as your app grows
 }
