@@ -39,6 +39,7 @@ class MyCartView extends GetView<MyCartController> {
             _buildDeliverAddressCard(),
             ListView.builder(
               shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
               itemCount: controller.cartItems.length,
               itemBuilder: (context, index) {
                 final product = controller.cartItems[index];

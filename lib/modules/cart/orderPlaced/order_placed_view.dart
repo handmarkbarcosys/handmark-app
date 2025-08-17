@@ -22,6 +22,7 @@ class OrderPlacedView extends GetView<OrderPlacedController> {
                   _buildThankYouCard(),
                   ListView.builder(
                     shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.symmetric(vertical: AppValues.p28),
                     itemCount: controller.cartItems.length,
                     itemBuilder: (context, index) {

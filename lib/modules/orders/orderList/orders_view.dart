@@ -60,39 +60,78 @@ class OrdersView extends GetView<OrdersController> {
         // ),
         centerTitle: false,
         actions: [
-          GestureDetector(
-            child: Container(
-              height: AppValues.r27,
-              padding: EdgeInsets.only(left: AppValues.p5),
-              margin: EdgeInsets.only(right: AppValues.p24),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppValues.r5),
-                border: Border.all(color: AppColors.primaryThemeColor),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    'Filter',
-                    style: AppTextStyle.interFont(
-                      AppValues.f12,
-                      color: AppColors.hex653B3B,
-                    ),
+          Padding(
+            padding: EdgeInsets.only(right: AppValues.p24),
+            child: Center(
+              child: OutlinedButton(
+                onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (context) => OrderFilterBottomSheet(),
+                  );
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: AppValues.p5),
+                  minimumSize:
+                      Size(0, AppValues.r27), // Sets the minimum height
+                  side: BorderSide(color: AppColors.primaryThemeColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppValues.r5),
                   ),
-                  SizedBox(
-                      width: AppValues.r27,
-                      child: Center(child: AppSvg.orderFilter)),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      'Filter',
+                      style: AppTextStyle.interFont(
+                        AppValues.f12,
+                        color: AppColors.hex653B3B,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: AppSvg.orderFilter,
+                    ),
+                  ],
+                ),
               ),
             ),
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                backgroundColor: Colors.transparent,
-                builder: (context) => OrderFilterBottomSheet(),
-              );
-            },
           ),
+          // GestureDetector(
+          //   child: Container(
+          //     height: AppValues.r27,
+          //     padding: EdgeInsets.only(left: AppValues.p5),
+          //     margin: EdgeInsets.only(right: AppValues.p24),
+          //     decoration: BoxDecoration(
+          //       borderRadius: BorderRadius.circular(AppValues.r5),
+          //       border: Border.all(color: AppColors.primaryThemeColor),
+          //     ),
+          //     child: Row(
+          //       children: [
+          //         Text(
+          //           'Filter',
+          //           style: AppTextStyle.interFont(
+          //             AppValues.f12,
+          //             color: AppColors.hex653B3B,
+          //           ),
+          //         ),
+          //         SizedBox(
+          //             width: AppValues.r27,
+          //             child: Center(child: AppSvg.orderFilter)),
+          //       ],
+          //     ),
+          //   ),
+          //   onTap: () {
+          //     showModalBottomSheet(
+          //       context: context,
+          //       isScrollControlled: true,
+          //       backgroundColor: Colors.transparent,
+          //       builder: (context) => OrderFilterBottomSheet(),
+          //     );
+          //   },
+          // ),
           // Padding(
           //   padding: EdgeInsets.only(right: 12),
           //   child: Icon(Icons.shopping_cart_outlined, color: Colors.black),

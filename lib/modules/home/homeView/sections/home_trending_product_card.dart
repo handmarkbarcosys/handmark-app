@@ -46,14 +46,23 @@ class HomeTrendingProductCard extends StatelessWidget {
                   Positioned.fill(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(5),
-                      child: Image.network(
-                        imageUrl,
-                        // height: AppValues.p104,
-                        // width: AppValues.p148,
+                      child: Image.asset(
+                        'assets/placeholder_image.png', // Replace with your actual asset path
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
+                  // Positioned.fill(
+                  //   child: ClipRRect(
+                  //     borderRadius: BorderRadius.circular(5),
+                  //     child: Image.network(
+                  //       imageUrl,
+                  //       // height: AppValues.p104,
+                  //       // width: AppValues.p148,
+                  //       fit: BoxFit.cover,
+                  //     ),
+                  //   ),
+                  // ),
                   if (isTopSeller)
                     Positioned(
                       top: AppValues.p4,

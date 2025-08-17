@@ -35,14 +35,13 @@ import 'modules/onboarding/login/login_view.dart';
 import 'modules/onboarding/otp/otp_binding.dart';
 import 'modules/onboarding/otp/otp_view.dart';
 import 'modules/home/homeView/home_binding.dart';
-import 'modules/home/homeView/home_view.dart';
 import 'modules/mainTab/main_tab.dart';
 import 'modules/home/notifications/notifications_binding.dart';
 import 'modules/home/notifications/notifications_view.dart';
 import 'modules/orders/orderList/orders_view.dart';
 
 class AppPages {
-  static const initial = AppRoutes.mainTab;
+  static const initial = AppRoutes.splash;
 
   static final pages = [
     GetPage(

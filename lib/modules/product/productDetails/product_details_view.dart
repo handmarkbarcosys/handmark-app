@@ -1,11 +1,6 @@
-import 'dart:js';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
-import 'package:handmark_customer_app/helpers/app_values.dart';
 import 'package:handmark_customer_app/modules/home/homeView/sections/home_trending.dart';
 import 'package:handmark_customer_app/modules/product/productDetails/view/product_rating_view.dart';
 import '../../../helpers/helper.dart';
