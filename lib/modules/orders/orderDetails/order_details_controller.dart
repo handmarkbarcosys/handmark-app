@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
+import '../../../base/base_controller.dart';
 
-class OrderDetailsController extends GetxController {
+class OrderDetailsController extends BaseController {
   // Controller logic here
 
   final RxBool isLoading = false.obs;

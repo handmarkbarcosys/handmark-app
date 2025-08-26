@@ -6,10 +6,10 @@ import 'package:flutter/cupertino.dart';
 
 class LoginView extends GetView<LoginController> {
   LoginView({Key? key}) : super(key: key);
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -53,7 +53,9 @@ class LoginView extends GetView<LoginController> {
                   ),
                 ),
                 SizedBox(height: AppValues.p32),
-                // Phone input
+
+                //Email
+
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: AppValues.p24),
                   child: Container(
@@ -64,42 +66,16 @@ class LoginView extends GetView<LoginController> {
                     ),
                     child: Row(
                       children: [
-                        Padding(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: AppValues.p8),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                AppAssets
-                                    .indiaLogo, // Replace with flag asset if available
-                                width: 22,
-                                height: 16,
-                              ),
-                              SizedBox(width: AppValues.p4),
-                              Text(
-                                '+91',
-                                style: AppTextStyle.interFont(14,
-                                    color: AppColors.hex2E2E2E,
-                                    fontWeight: FontWeight.w500),
-                              ),
-                              const Icon(Icons.keyboard_arrow_down_rounded),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          height: 40,
-                          width: 1,
-                          color: AppColors.hex696969,
-                        ),
                         Expanded(
                           child: Padding(
                             padding:
                                 EdgeInsets.symmetric(horizontal: AppValues.p12),
                             child: TextField(
-                              keyboardType: TextInputType.phone,
+                              keyboardType: TextInputType.emailAddress,
+                              controller: controller.emmailController,
                               decoration: InputDecoration(
                                 border: InputBorder.none,
-                                hintText: 'Mobile number',
+                                hintText: 'Enter email address',
                               ),
                             ),
                           ),
@@ -108,6 +84,147 @@ class LoginView extends GetView<LoginController> {
                     ),
                   ),
                 ),
+                Obx(() => controller.emmailError.value.isEmpty
+                    ? SizedBox.shrink()
+                    : Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: AppValues.p24),
+                        child: Text(controller.emmailError.value,
+                            style: TextStyle(color: Colors.red)),
+                      )),
+
+                //Mobile Number
+                // Padding(
+                //   padding: EdgeInsets.symmetric(horizontal: AppValues.p24),
+                //   child: Container(
+                //     height: 50,
+                //     decoration: BoxDecoration(
+                //       color: Colors.grey[100],
+                //       borderRadius: BorderRadius.circular(AppValues.r10),
+                //     ),
+                //     child: Row(
+                //       children: [
+                //         Padding(
+                //           padding:
+                //               EdgeInsets.symmetric(horizontal: AppValues.p8),
+                //           child: Row(
+                //             children: [
+                //               Image.asset(
+                //                 AppAssets
+                //                     .indiaLogo, // Replace with flag asset if available
+                //                 width: 22,
+                //                 height: 16,
+                //               ),
+                //               SizedBox(width: AppValues.p4),
+                //               Text(
+                //                 '+91',
+                //                 style: AppTextStyle.interFont(14,
+                //                     color: AppColors.hex2E2E2E,
+                //                     fontWeight: FontWeight.w500),
+                //               ),
+                //               const Icon(Icons.keyboard_arrow_down_rounded),
+                //             ],
+                //           ),
+                //         ),
+                //         Container(
+                //           height: 40,
+                //           width: 1,
+                //           color: AppColors.hex696969,
+                //         ),
+                //         Expanded(
+                //           child: Padding(
+                //             padding:
+                //                 EdgeInsets.symmetric(horizontal: AppValues.p12),
+                //             child: TextField(
+                //               keyboardType: TextInputType.phone,
+                //               controller: controller.mobileNumberController,
+                //               decoration: InputDecoration(
+                //                 border: InputBorder.none,
+                //                 hintText: 'Mobile number',
+                //               ),
+                //             ),
+                //           ),
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                // ),
+                // Obx(() => controller.mobileError.value.isEmpty
+                //     ? SizedBox.shrink()
+                //     : Padding(
+                //         padding:
+                //             EdgeInsets.symmetric(horizontal: AppValues.p24),
+                //         child: Text(controller.mobileError.value,
+                //             style: TextStyle(color: Colors.red)),
+                //       )),
+
+                SizedBox(height: AppValues.p15),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppValues.p24),
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[100],
+                      borderRadius: BorderRadius.circular(AppValues.r10),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(horizontal: AppValues.p12),
+                            child: Obx(
+                              () => TextField(
+                                obscureText: controller.obscurePassword.value,
+                                controller: controller.passwordController,
+                                decoration: InputDecoration(
+                                  hintText: 'Enter Password',
+                                  suffixIcon: IconButton(
+                                    icon: Icon(
+                                      controller.obscurePassword.value
+                                          ? Icons.visibility
+                                          : Icons.visibility_off,
+                                    ),
+                                    onPressed: () {
+                                      controller.obscurePassword.toggle();
+                                    },
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  filled: true,
+                                  fillColor: const Color(0xFFF2F2F2),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 0,
+                                    horizontal: 0,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            // child: TextField(
+                            //   keyboardType: TextInputType.phone,
+                            //   controller: controller.passwordController,
+                            //   decoration: InputDecoration(
+                            //     border: InputBorder.none,
+                            //     hintText: 'Password',
+                            //   ),
+                            // ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Obx(() => controller.passwordError.value.isEmpty
+                    ? SizedBox.shrink()
+                    : Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: AppValues.p24),
+                        child: Text(controller.passwordError.value,
+                            style: TextStyle(color: Colors.red)),
+                      )),
+
                 SizedBox(height: AppValues.p53),
                 // Continue to Login button
                 Padding(

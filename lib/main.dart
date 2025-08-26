@@ -8,8 +8,9 @@ import 'app_pages.dart';
 import 'base/build_config.dart';
 import 'base/env_config.dart';
 import 'helpers/app_language.dart';
+import 'network/graph_ql_service.dart';
 
-void main() {
+void main() async {
   EnvConfig devConfig = EnvConfig(
     appName: "HandMmark Customemr",
     baseUrl: "",
@@ -20,6 +21,12 @@ void main() {
     envType: Environment.DEVELOPMENT,
     envConfig: devConfig,
   );
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize GraphQL service with GetX
+  await Get.putAsync<GraphQLService>(() async => await GraphQLService().init());
+
   runApp(const MyApp());
 }
 

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
+import '../../../base/base_controller.dart';
 
-class WhatsAppTabController extends GetxController {
+class WhatsAppTabController extends BaseController {
   // Controller logic here
 }

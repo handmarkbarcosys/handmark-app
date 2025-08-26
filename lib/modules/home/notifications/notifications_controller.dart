@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
+import '../../../base/base_controller.dart';
 
-class NotificationsController extends GetxController {
+class NotificationsController extends BaseController {
   // Observable variables
   final RxList<NotificationItem> notifications = <NotificationItem>[].obs;
   final RxBool isLoading = false.obs;

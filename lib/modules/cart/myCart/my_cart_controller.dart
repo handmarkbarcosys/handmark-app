@@ -9,8 +9,9 @@ import 'package:handmark_customer_app/modules/cart/addressList/address_list_cont
 import '../../../helpers/helper.dart';
 import '../../../models/coupon.dart';
 import '../addressList/address_list_view.dart';
+import '../../../base/base_controller.dart';
 
-class MyCartController extends GetxController {
+class MyCartController extends BaseController {
   final RxBool isLoading = false.obs;
   var cartItems = <CartProduct>[].obs;
   var appliedCoupon = Rx<Coupon?>(null);

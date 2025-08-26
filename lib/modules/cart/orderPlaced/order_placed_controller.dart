@@ -2,8 +2,9 @@ import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
 
 import '../../../models/product.dart';
+import '../../../base/base_controller.dart';
 
-class OrderPlacedController extends GetxController {
+class OrderPlacedController extends BaseController {
   var cartItems = <CartProduct>[].obs;
 
   @override

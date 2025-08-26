@@ -1,8 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import '../../../app_routes.dart';
+import '../../../base/base_controller.dart';
 
-class TutorialController extends GetxController {
+class TutorialController extends BaseController {
   final PageController pageController = PageController();
   final RxInt currentPage = 0.obs;
   final RxBool isLastPage = false.obs;

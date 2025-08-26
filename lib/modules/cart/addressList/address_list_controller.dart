@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
 
 import '../../../models/address.dart';
+import '../../../base/base_controller.dart';
 
-class AddressListController extends GetxController {
+class AddressListController extends BaseController {
   // Use RxList to store addresses, making it reactive
   var addresses = <Address>[].obs;
 

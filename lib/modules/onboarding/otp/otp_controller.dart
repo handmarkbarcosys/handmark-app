@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'dart:async';
 
-import 'package:handmark_customer_app/app_routes.dart'; // Added for Timer
+import 'package:handmark_customer_app/app_routes.dart';
+import '../../../base/base_controller.dart';
 
-class OtpController extends GetxController {
+// Added for Timer
+
+class OtpController extends BaseController {
   final TextEditingController otpController = TextEditingController();
   final List<TextEditingController> otpControllers = List.generate(
     4,

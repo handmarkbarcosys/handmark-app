@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../base/base_controller.dart';
 
-class MainTabController extends GetxController {
+class MainTabController extends BaseController {
   RxInt currentIndex = 0.obs;
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 

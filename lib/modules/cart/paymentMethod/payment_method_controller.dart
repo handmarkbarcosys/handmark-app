@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
+import '../../../base/base_controller.dart';
 
 enum PaymentMethod {
   creditDebitCard,
@@ -8,7 +9,7 @@ enum PaymentMethod {
   cashOnDelivery,
 }
 
-class PaymentMethodController extends GetxController {
+class PaymentMethodController extends BaseController {
   final RxBool isLoading = false.obs;
   RxDouble totalAmountAfterDiscount = 0.0.obs;
   RxDouble walletBalance = 0.0.obs;

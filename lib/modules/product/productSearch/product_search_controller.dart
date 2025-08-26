@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
+import '../../../base/base_controller.dart';
 
-class ProductSearchController extends GetxController {
+class ProductSearchController extends BaseController {
   // Controller logic here
 
   RxInt productCount = 0.obs;

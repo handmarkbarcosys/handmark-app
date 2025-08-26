@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/models/coupon.dart';
+import '../../../base/base_controller.dart';
 
-class CouponsListController extends GetxController {
+class CouponsListController extends BaseController {
   var coupons = <Coupon>[].obs;
   final RxBool isLoading = false.obs;
 

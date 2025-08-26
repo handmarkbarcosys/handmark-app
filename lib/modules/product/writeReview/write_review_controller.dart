@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+import '../../../base/base_controller.dart';
 
-class WriteReviewController extends GetxController {
+class WriteReviewController extends BaseController {
   RxString otp = ''.obs;
   RxBool isValidFields = false.obs;
   bool arePermissionsGranted = false;

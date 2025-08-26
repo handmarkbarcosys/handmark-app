@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 import 'package:handmark_customer_app/modules/cart/addAddress/view/address_added_successfully.dart';
 
 import '../../../models/address.dart';
+import '../../../base/base_controller.dart';
 
-class AddNewAddressController extends GetxController {
+class AddNewAddressController extends BaseController {
   final nameController = TextEditingController();
   final mobileController = TextEditingController();
   final flatStreetController = TextEditingController();

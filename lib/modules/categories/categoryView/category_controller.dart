@@ -2,9 +2,9 @@ import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 
 import '../../../app_routes.dart';
-import '../../product/productSearch/product_search_view.dart';
+import '../../../base/base_controller.dart';
 
-class CategoryController extends GetxController {
+class CategoryController extends BaseController {
   var selectedIndex = 0.obs;
 
   final categories = [

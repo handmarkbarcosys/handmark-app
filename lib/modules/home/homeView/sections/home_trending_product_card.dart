@@ -47,7 +47,7 @@ class HomeTrendingProductCard extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(5),
                       child: Image.asset(
-                        'assets/placeholder_image.png', // Replace with your actual asset path
+                        AppAssets.womanCategory, // Replace with your actual asset path
                         fit: BoxFit.cover,
                       ),
                     ),
