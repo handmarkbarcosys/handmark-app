@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/user_preferences.dart';
 
+import '../../../app_routes.dart';
 import '../../../base/base_controller.dart';
 
 class LoginController extends BaseController {
@@ -15,7 +16,7 @@ class LoginController extends BaseController {
   var emmailError = "".obs;
   var passwordError = "".obs;
 
-  final GraphQLService _graphQLService = Get.find();
+  // final GraphQLService _graphQLService = Get.find();
   var token = "".obs;
 
   @override
@@ -66,14 +67,10 @@ class LoginController extends BaseController {
 
   Future<void> login() async {
     Get.focusScope?.unfocus();
-    // showLoader();
-    // try {
-    //   await Future.delayed(const Duration(seconds: 2)); // API call
-    // } finally {
-    //   hideLoader();
-    // }
-
     if (!validateInputs()) return;
+    UserPreferences.setToken("ajay 123");
+    Get.offNamed(AppRoutes.mainTab);
+    return;
     showLoader();
 
     const String loginMutation = r'''
@@ -84,7 +81,7 @@ class LoginController extends BaseController {
       }
     ''';
 
-    final result = await _graphQLService.mutate(
+    final result = await graphQLService.mutate(
       loginMutation,
       variables: {
         "email":
@@ -99,10 +96,12 @@ class LoginController extends BaseController {
     if (reponseToken.isNotEmpty) {
       token.value = reponseToken;
       UserPreferences.setToken(reponseToken);
+      Get.offNamed(AppRoutes.mainTab);
     } else if (result.hasException) {
       print("Error: ${result.exception}");
+      showSnackBar(message: result.exception.toString());
     } else {
-      print("Soething wen't wrong, Please try after somemtime");
+      showSnackBar(message: "Soething wen't wrong, Please try after somemtime");
     }
     hideLoader();
   }

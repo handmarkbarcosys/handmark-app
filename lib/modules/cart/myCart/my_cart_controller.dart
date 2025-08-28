@@ -93,39 +93,39 @@ class MyCartController extends BaseController {
     showSnackBar(message: 'Item Removed from cart');
   }
 
-  void showSnackBar({required String message}) {
-    // Show the snackbar notification
-    Get.snackbar(
-      '',
-      "",
-      titleText: Row(
-        children: [
-          Icon(Icons.check_circle, color: Colors.white),
-          SizedBox(
-            width: AppValues.p10,
-          ),
-          Text(
-            message,
-            style: AppTextStyle.interFont(AppValues.f14,
-                color: AppColors.whiteColor),
-          ),
-          Spacer(),
-          Icon(Icons.clear, color: Colors.white),
-        ],
-      ),
-      messageText: SizedBox.shrink(),
-      // icon: Icon(Icons.check_circle, color: Colors.white),
-      backgroundColor: Colors.black54,
-      colorText: Colors.white,
-      snackPosition: SnackPosition.BOTTOM,
-      borderRadius: 10,
-      margin: EdgeInsets.all(10),
-      duration: Duration(seconds: 2),
-      isDismissible: true,
-      dismissDirection: DismissDirection.horizontal,
-      forwardAnimationCurve: Curves.easeOutBack,
-    );
-  }
+  // void showSnackBar({required String message}) {
+  //   // Show the snackbar notification
+  //   Get.snackbar(
+  //     '',
+  //     "",
+  //     titleText: Row(
+  //       children: [
+  //         Icon(Icons.check_circle, color: Colors.white),
+  //         SizedBox(
+  //           width: AppValues.p10,
+  //         ),
+  //         Text(
+  //           message,
+  //           style: AppTextStyle.interFont(AppValues.f14,
+  //               color: AppColors.whiteColor),
+  //         ),
+  //         Spacer(),
+  //         Icon(Icons.clear, color: Colors.white),
+  //       ],
+  //     ),
+  //     messageText: SizedBox.shrink(),
+  //     // icon: Icon(Icons.check_circle, color: Colors.white),
+  //     backgroundColor: Colors.black54,
+  //     colorText: Colors.white,
+  //     snackPosition: SnackPosition.BOTTOM,
+  //     borderRadius: 10,
+  //     margin: EdgeInsets.all(10),
+  //     duration: Duration(seconds: 2),
+  //     isDismissible: true,
+  //     dismissDirection: DismissDirection.horizontal,
+  //     forwardAnimationCurve: Curves.easeOutBack,
+  //   );
+  // }
 
 // inside your CartController class
 
