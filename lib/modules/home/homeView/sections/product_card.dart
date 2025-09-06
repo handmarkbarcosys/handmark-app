@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -5,25 +6,15 @@ import 'package:get/get_rx/get_rx.dart';
 import 'package:handmark_customer_app/app_routes.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 
+import '../../../../models/product.dart';
+
 class ProductCard extends StatelessWidget {
-  final String imageUrl;
-  final String title;
-  final String sellingPrice;
-  final String originalPrice;
-  final String discount;
-  final String rating;
-  final String reviews;
+  final Product product;
   final bool isTopSeller;
 
   ProductCard({
     super.key,
-    required this.imageUrl,
-    required this.title,
-    required this.sellingPrice,
-    required this.originalPrice,
-    required this.discount,
-    required this.rating,
-    required this.reviews,
+    required this.product,
     this.isTopSeller = false,
   });
 
@@ -43,6 +34,8 @@ class ProductCard extends StatelessWidget {
     final cellWidth =
         ((size.width - ((AppValues.p24 * 2) + (AppValues.p25))) / 2);
 
+    final price = product.priceRange.minimumPrice?.regularPrice?.value ?? 0.0;
+
     return GestureDetector(
       child: SizedBox(
         width: cellWidth,
@@ -58,27 +51,75 @@ class ProductCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  Positioned.fill(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      child: Image.asset(
-                        AppAssets
-                            .womanCategory, // Replace with your actual asset path
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
                   // Positioned.fill(
                   //   child: ClipRRect(
                   //     borderRadius: BorderRadius.circular(5),
-                  //     child: Image.network(
-                  //       imageUrl,
-                  //       // height: AppValues.p104,
-                  //       // width: AppValues.p148,
+                  //     child: Image.asset(
+                  //       AppAssets
+                  //           .womanCategory, // Replace with your actual asset path
                   //       fit: BoxFit.cover,
                   //     ),
                   //   ),
                   // ),
+                  Positioned.fill(
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child:
+                            // imageUrl.isNotEmpty
+                            //     ?
+                            CachedNetworkImage(
+                          imageUrl: product.image?.url ?? "",
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey[200],
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: AppColors.primaryThemeColor,
+                                strokeWidth: 2,
+                              ),
+                            ),
+                          ),
+                          // progressIndicatorBuilder:
+                          //     (context, url, downloadProgress) =>
+                          //         CircularProgressIndicator(
+                          //             value: downloadProgress.progress),
+                          errorWidget: (context, url, error) {
+                            print('Image loading error: $error for URL: $url');
+                            return Container(
+                              color: Colors.grey[200],
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.image_not_supported,
+                                      color: Colors.grey[400], size: 30),
+                                  SizedBox(height: 4),
+                                  Text('No Image',
+                                      style: TextStyle(
+                                          color: Colors.grey[600],
+                                          fontSize: 10)),
+                                ],
+                              ),
+                            );
+                          },
+                        )
+                        // : Container(
+                        //     color: Colors.grey[200],
+                        //     child: Column(
+                        //       mainAxisAlignment: MainAxisAlignment.center,
+                        //       children: [
+                        //         Icon(Icons.image_outlined,
+                        //              color: Colors.grey[400], size: 30),
+                        //         SizedBox(height: 4),
+                        //         Text('No Image',
+                        //              style: TextStyle(
+                        //                color: Colors.grey[600],
+                        //                fontSize: 10
+                        //              )),
+                        //       ],
+                        //     ),
+                        //   ),
+                        ),
+                  ),
                   if (isTopSeller)
                     Positioned(
                       top: AppValues.p4,
@@ -137,7 +178,7 @@ class ProductCard extends StatelessWidget {
             ),
             const SizedBox(height: AppValues.p8),
             Text(
-              title,
+              product.name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyle.interFont(
@@ -150,20 +191,20 @@ class ProductCard extends StatelessWidget {
               // crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '₹$sellingPrice',
+                  '₹${price.toStringAsFixed(0)}',
                   style: AppTextStyle.interFont(AppValues.f14,
                       color: AppColors.neutralGrey700,
                       fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(width: AppValues.p4),
                 Text(
-                  '₹$originalPrice',
+                  '₹${(price * 1.2).toStringAsFixed(0)}',
                   style: AppTextStyle.interFont(AppValues.f10,
                       color: AppColors.neutralGrey400),
                 ),
                 const SizedBox(width: AppValues.p4),
                 Text(
-                  '$discount OFF',
+                  '${'20%'} OFF',
                   style: AppTextStyle.interFont(AppValues.f10,
                       color: AppColors.primaryThemeColor),
                 ),
@@ -177,13 +218,13 @@ class ProductCard extends StatelessWidget {
                 // Icon(Icons.stars, color: AppColors.primaryThemeColor, size: 16),
                 const SizedBox(width: 4),
                 Text(
-                  rating,
+                  "4.0",
                   style: AppTextStyle.interFont(AppValues.f12,
                       color: AppColors.neutralGrey700),
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  ' ($reviews)',
+                  ' (${'100'})',
                   style: AppTextStyle.interFont(AppValues.f12,
                       color: AppColors.neutralGrey500),
                 ),

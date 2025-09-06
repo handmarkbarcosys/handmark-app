@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 
-import '../../../models/product.dart';
+import '../../../models/cart_product.dart';
 import 'order_placed_controller.dart';
 
 class OrderPlacedView extends GetView<OrderPlacedController> {

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
 
-import '../../../models/product.dart';
+import '../../../models/cart_product.dart';
 import '../../../base/base_controller.dart';
 
 class OrderPlacedController extends BaseController {

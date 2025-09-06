@@ -8,6 +8,7 @@ import '../../../helpers/helper.dart';
 import '../../home/homeView/sections/product_card.dart';
 import 'product_search_controller.dart';
 import 'view/sort_by_bottom_sheet.dart';
+import 'widgets/filter_chip_widget.dart';
 
 class ProductSearchView extends GetView<ProductSearchController> {
   @override
@@ -27,14 +28,29 @@ class ProductSearchView extends GetView<ProductSearchController> {
         title: Container(
           height: AppValues.p40,
           child: TextField(
+            autofocus: true,
+            // focusNode: controller.focusNode,
             style: AppTextStyle.interFont(AppValues.f12,
                 color: AppColors.primaryThemeColor),
+            onChanged: (value) {
+              // if (value.isNotEmpty) {
+              controller.searchProductsBySku(value);
+              // }
+            },
+            // onSubmitted: (value) {
+            //   if (value.isNotEmpty) {
+            //     controller.searchProductsBySku(value);
+            //   }
+            // },
             decoration: InputDecoration(
               filled: true,
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(vertical: 0),
               prefixIcon: const Icon(Icons.search),
-              hintText: 'Mens',
+              hintText: 'Search products...',
+              // hintText: controller.searchQuery.value.isNotEmpty
+              //     ? controller.searchQuery.value
+              //     : 'Search products...',
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(50),
                 borderSide: BorderSide.none,
@@ -63,7 +79,18 @@ class ProductSearchView extends GetView<ProductSearchController> {
           )
         ],
       ),
-      body: _buildBody(),
+      body: Column(
+        children: [
+          // Filter chips row
+          Obx(() => FilterChipsRow(
+                filters: controller.activeFilters,
+                onRemoveFilter: controller.removeFilter,
+                onClearAll: controller.clearAllFilters,
+              )),
+          // Main body content
+          Expanded(child: _buildBody()),
+        ],
+      ),
       bottomNavigationBar: Container(
         color: Colors.white,
         child: SafeArea(
@@ -119,19 +146,22 @@ class ProductSearchView extends GetView<ProductSearchController> {
 
   Widget _buildBody() {
     return Obx(() {
-      // if (controller.isLoading.value) {
-      //   return Center(
-      //     child: CircularProgressIndicator(
-      //       color: AppColors.primaryThemeColor,
-      //     ),
-      //   );
-      // }
-
-      if (controller.productCount.value == 0) {
-        return _buildEmptyState();
+      if (controller.isLoading.value) {
+        return Center(
+          child: CircularProgressIndicator(
+            color: AppColors.primaryThemeColor,
+          ),
+        );
       }
 
-      return _buildProductsList();
+      if (controller.products.isNotEmpty) {
+        return _buildProductsList();
+      } else {
+        // return _buildEmptyState();
+        return controller.isApiCalled.value
+            ? _buildEmptyState()
+            : Center(child: SizedBox());
+      }
     });
   }
 
@@ -152,6 +182,7 @@ class ProductSearchView extends GetView<ProductSearchController> {
             SizedBox(height: AppValues.p24),
             Text(
               'Sorry, we couldn\'t find any matching result for your Search.',
+              textAlign: TextAlign.center,
               style: AppTextStyle.interFont(
                 AppValues.f20,
                 color: AppColors.black100,
@@ -199,48 +230,43 @@ class ProductSearchView extends GetView<ProductSearchController> {
         Padding(
           padding: EdgeInsets.symmetric(
               horizontal: AppValues.p22, vertical: AppValues.p15),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Search result for “Mens”',
-                style: AppTextStyle.interFont(AppValues.f14,
-                    color: AppColors.text, fontWeight: FontWeight.w500),
-              ),
-              Text(
-                '15400 Items',
-                style: AppTextStyle.interFont(AppValues.f10,
-                    color: AppColors.hex653B3B),
-              ),
-            ],
-          ),
+          child: Obx(() => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    controller.searchQuery.value.isNotEmpty
+                        ? 'Search result for "${controller.searchQuery.value}"'
+                        : 'Products',
+                    style: AppTextStyle.interFont(AppValues.f14,
+                        color: AppColors.text, fontWeight: FontWeight.w500),
+                  ),
+                  Text(
+                    '${controller.products.length} Items',
+                    style: AppTextStyle.interFont(AppValues.f10,
+                        color: AppColors.hex653B3B),
+                  ),
+                ],
+              )),
         ),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppValues.p24),
-            child: GridView.builder(
-              itemCount: 6,
-              padding: const EdgeInsets.only(bottom: 80),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: AppValues.p25,
-                mainAxisSpacing: AppValues.p25,
-                childAspectRatio: 0.6,
-              ),
-              itemBuilder: (context, index) {
-                return ProductCard(
-                  imageUrl:
-                      "https://m.media-amazon.com/images/I/71oQulSnm3L._AC_UF894,1000_QL80_.jpg",
-                  title: "Handicrafts Paradise Rajasthani Marble Mobile ",
-                  sellingPrice: "589",
-                  originalPrice: "98",
-                  discount: "15%",
-                  rating: "4.4",
-                  reviews: "412",
-                  isTopSeller: true,
-                );
-              },
-            ),
+            child: Obx(() => GridView.builder(
+                  itemCount: controller.products.length,
+                  padding: const EdgeInsets.only(bottom: 80),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: AppValues.p25,
+                    mainAxisSpacing: AppValues.p25,
+                    childAspectRatio: 0.6,
+                  ),
+                  itemBuilder: (context, index) {
+                    return ProductCard(
+                      product: controller.products[index], // Mock reviews
+                      isTopSeller: index < 2, // First 2 items as top sellers
+                    );
+                  },
+                )),
           ),
         ),
       ],

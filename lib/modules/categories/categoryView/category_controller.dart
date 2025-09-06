@@ -32,10 +32,10 @@ class CategoryController extends BaseController {
     return categories[selectedIndex.value].children;
   }
 
-  Future<void> didTapSubCategory(int index) async {
-    final sub = currentSubcategories[index];
-    Get.toNamed(AppRoutes.productSearch, arguments: sub.name);
-  }
+  // Future<void> didTapSubCategory(int index) async {
+  //   final sub = currentSubcategories[index];
+  //   Get.toNamed(AppRoutes.productSearch, arguments: sub.name);
+  // }
 
   void toggleCategoryExpansion(int categoryId) {
     if (expandedCategories.contains(categoryId)) {
@@ -52,7 +52,7 @@ class CategoryController extends BaseController {
   void navigateToCategory(Category category) {
     if (category.children.isEmpty) {
       // Navigate to product search for leaf categories
-      Get.toNamed(AppRoutes.productSearch, arguments: category.name);
+      Get.toNamed(AppRoutes.productSearch, arguments: category);
     } else {
       // Toggle expansion for categories with children
       toggleCategoryExpansion(category.id);
@@ -81,16 +81,17 @@ class CategoryController extends BaseController {
                 name
                 url_key
                 description
-                children {
-                  id
-                  name
-                  url_key
-                }
               }
             }
           }
         }
       ''';
+
+      //       children {
+      //   id
+      //   name
+      //   url_key
+      // }
 
       // Clear existing categories before fetching new ones
       categories.clear();

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:handmark_customer_app/models/product.dart';
+import 'package:handmark_customer_app/models/cart_product.dart';
 
 import '../../../helpers/app_common_app_bar.dart';
 import '../../../helpers/helper.dart';

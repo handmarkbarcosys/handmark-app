@@ -32,15 +32,6 @@ class CategoryView extends GetView<CategoryController> {
         Container(
           margin: EdgeInsets.only(left: level * AppValues.p24),
           child: ListTile(
-            // leading: hasChildren
-            //     ? Icon(
-            //         isExpanded ? Icons.expand_less : Icons.expand_more,
-            //         color: AppColors.primaryThemeColor,
-            //       )
-            //     : Icon(
-            //         Icons.category,
-            //         color: AppColors.primaryThemeColor,
-            //       ),
             title: Text(
               category.name,
               style: AppTextStyle.interFont(

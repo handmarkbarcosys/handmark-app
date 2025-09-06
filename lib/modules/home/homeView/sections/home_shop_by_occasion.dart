@@ -5,6 +5,7 @@ import 'package:handmark_customer_app/helpers/app_values.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
 import 'package:handmark_customer_app/modules/home/homeView/sections/product_card.dart';
 
+import '../../../../models/product.dart';
 import 'home_trending_product_card.dart';
 
 class HomeShopByOccasion extends StatelessWidget {
@@ -81,15 +82,17 @@ class HomeShopByOccasion extends StatelessWidget {
               separatorBuilder: (_, __) => SizedBox(width: AppValues.p25),
               itemBuilder: (context, index) {
                 final occasion = occasions[index];
+
                 return ProductCard(
-                  imageUrl:
-                      "https://m.media-amazon.com/images/I/71oQulSnm3L._AC_UF894,1000_QL80_.jpg",
-                  title: "Handicrafts Paradise Rajasthani Marble Mobile ",
-                  sellingPrice: "589",
-                  originalPrice: "98",
-                  discount: "15%",
-                  rating: "4.4",
-                  reviews: "412",
+                  product: Product.mockProduct(),
+                  // imageUrl:
+                  //     "https://m.media-amazon.com/images/I/71oQulSnm3L._AC_UF894,1000_QL80_.jpg",
+                  // title: "Handicrafts Paradise Rajasthani Marble Mobile ",
+                  // sellingPrice: "589",
+                  // originalPrice: "98",
+                  // discount: "15%",
+                  // rating: "4.4",
+                  // reviews: "412",
                   isTopSeller: true,
                 );
               },

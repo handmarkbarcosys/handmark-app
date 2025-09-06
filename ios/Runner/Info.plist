@@ -49,6 +49,10 @@
 <string>This will allow you to upload image for profile and can submit review</string>
 <key>NSPhotoLibraryUsageDescription</key>
 <string>This will allow you to upload image for profile and can submit review</string>
-
+<key>NSAppTransportSecurity</key>
+<dict>
+  <key>NSAllowsArbitraryLoads</key>
+  <true/>
+</dict>
 </dict>
 </plist>

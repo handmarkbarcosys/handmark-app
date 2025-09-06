@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
 import 'package:handmark_customer_app/models/address.dart';
-import 'package:handmark_customer_app/models/product.dart';
+import 'package:handmark_customer_app/models/cart_product.dart';
 import 'package:handmark_customer_app/modules/cart/addressList/address_list_controller.dart';
 
 import '../../../helpers/helper.dart';
