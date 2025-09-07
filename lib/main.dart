@@ -9,6 +9,7 @@ import 'base/build_config.dart';
 import 'base/env_config.dart';
 import 'helpers/app_language.dart';
 import 'helpers/user_preferences.dart';
+import 'manager/cart_manager.dart';
 import 'network/graph_ql_service.dart';
 
 void main() async {
@@ -27,6 +28,7 @@ void main() async {
 
   // Await the initialization of SharedPreferences
   await UserPreferences.init();
+  await CartManager.init();
 
   // Initialize GraphQL service with GetX
   await Get.putAsync<GraphQLService>(() async => await GraphQLService().init());

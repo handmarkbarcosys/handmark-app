@@ -27,36 +27,36 @@ class ProductSearchView extends GetView<ProductSearchController> {
         ),
         title: Container(
           height: AppValues.p40,
-          child: TextField(
-            autofocus: true,
-            // focusNode: controller.focusNode,
-            style: AppTextStyle.interFont(AppValues.f12,
-                color: AppColors.primaryThemeColor),
-            onChanged: (value) {
-              // if (value.isNotEmpty) {
-              controller.searchProductsBySku(value);
-              // }
-            },
-            // onSubmitted: (value) {
-            //   if (value.isNotEmpty) {
-            //     controller.searchProductsBySku(value);
-            //   }
-            // },
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: Colors.white,
-              contentPadding: const EdgeInsets.symmetric(vertical: 0),
-              prefixIcon: const Icon(Icons.search),
-              hintText: 'Search products...',
-              // hintText: controller.searchQuery.value.isNotEmpty
-              //     ? controller.searchQuery.value
-              //     : 'Search products...',
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(50),
-                borderSide: BorderSide.none,
-              ),
-            ),
-          ),
+          child: Obx(() => TextField(
+                autofocus: controller.activeFilters.isEmpty,
+                // focusNode: controller.focusNode,
+                style: AppTextStyle.interFont(AppValues.f12,
+                    color: AppColors.primaryThemeColor),
+                onChanged: (value) {
+                  // if (value.isNotEmpty) {
+                  controller.searchProductsBySku(value);
+                  // }
+                },
+                // onSubmitted: (value) {
+                //   if (value.isNotEmpty) {
+                //     controller.searchProductsBySku(value);
+                //   }
+                // },
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: 'Search products...',
+                  // hintText: controller.searchQuery.value.isNotEmpty
+                  //     ? controller.searchQuery.value
+                  //     : 'Search products...',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(50),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              )),
         ),
         // title: Text(
         //   'Product',

@@ -5,7 +5,7 @@ class UserPreferences {
 
   static const _keyToken = 'token';
   static const _keyUserId = 'userId';
-  // static const _keyEmail = 'email';
+  static const _keyCartId = 'cartId';
 
   static Future init() async =>
       _preferences = await SharedPreferences.getInstance();
@@ -20,10 +20,12 @@ class UserPreferences {
 
   static String? getUserId() => _preferences.getString(_keyUserId);
 
-  // static Future setEmail(String email) async =>
-  //     _preferences.setString(_keyEmail, email);
+  static Future setCartId(String cartId) async =>
+      _preferences.setString(_keyCartId, cartId);
 
-  // static String? getEmail() => _preferences.getString(_keyEmail);
+  static String? getCartId() => _preferences.getString(_keyCartId);
+
+  static Future clearCartId() async => _preferences.remove(_keyCartId);
 
   static Future clearAll() async => _preferences.clear();
 }

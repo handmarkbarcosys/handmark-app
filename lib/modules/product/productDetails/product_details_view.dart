@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:handmark_customer_app/app_routes.dart';
@@ -65,90 +66,98 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
           const SizedBox(width: AppValues.p24),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            _buildProductImagesWidget(context),
-            // const SizedBox(height: AppValues.p5),
-            _buildEnterDeliveryPinCode(),
-            const SizedBox(height: AppValues.p5),
-            _buildDeliverAddressCard(),
-            const SizedBox(height: AppValues.p5),
-            _buildProductDetailsCard(),
-            const SizedBox(height: AppValues.p5),
-            _buildRatingReviewsCard(),
-            const SizedBox(height: AppValues.p5),
-            HomeTrending(sectionTitle: "Recent Product"),
-            SizedBox(
-              height: AppValues.p20,
-            )
-          ],
-        ),
-      ),
-      bottomNavigationBar: Container(
-        padding: EdgeInsets.symmetric(
-            horizontal: AppValues.p24, vertical: AppValues.p10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 4,
-              offset: Offset(0, -2),
+      body: controller.product == null
+          ? Center(child: SizedBox())
+          : SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildProductImagesWidget(context),
+                  // const SizedBox(height: AppValues.p5),
+                  _buildEnterDeliveryPinCode(),
+                  const SizedBox(height: AppValues.p5),
+                  _buildDeliverAddressCard(),
+                  const SizedBox(height: AppValues.p5),
+                  _buildProductDetailsCard(),
+                  const SizedBox(height: AppValues.p5),
+                  _buildRatingReviewsCard(),
+                  const SizedBox(height: AppValues.p5),
+                  HomeTrending(sectionTitle: "Recent Product"),
+                  SizedBox(
+                    height: AppValues.p20,
+                  )
+                ],
+              ),
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: controller.didTapAddToCart,
-                icon: AppSvg.productDetailAddToCart,
-                label: Text(
-                  'Add to cart',
-                  style: AppTextStyle.interFont(
-                    AppValues.f14,
-                    color: AppColors.primaryThemeColor,
-                    fontWeight: FontWeight.w500,
-                  ),
+      bottomNavigationBar: controller.product == null
+          ? null
+          : SafeArea(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                    horizontal: AppValues.p24, vertical: AppValues.p10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 4,
+                      offset: Offset(0, -4),
+                    ),
+                  ],
                 ),
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: AppColors.primaryThemeColor),
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 15), // ✅ vertical padding
-                  minimumSize: const Size.fromHeight(48), // ✅ height = 48
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: controller.didTapAddToCart,
+                        icon: AppSvg.productDetailAddToCart,
+                        label: Text(
+                          'Add to cart',
+                          style: AppTextStyle.interFont(
+                            AppValues.f14,
+                            color: AppColors.primaryThemeColor,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: AppColors.primaryThemeColor),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 15), // ✅ vertical padding
+                          minimumSize:
+                              const Size.fromHeight(48), // ✅ height = 48
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppValues.p31),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: controller.didTapBuyNow,
+                        child: Text(
+                          'Buy Now',
+                          style: AppTextStyle.interFont(
+                            AppValues.f14,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primaryThemeColor,
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 15), // ✅ vertical padding
+                          minimumSize:
+                              const Size.fromHeight(48), // ✅ height = 48
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(width: AppValues.p31),
-            Expanded(
-              child: ElevatedButton(
-                onPressed: controller.didTapBuyNow,
-                child: Text(
-                  'Buy Now',
-                  style: AppTextStyle.interFont(
-                    AppValues.f14,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primaryThemeColor,
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 15), // ✅ vertical padding
-                  minimumSize: const Size.fromHeight(48), // ✅ height = 48
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -179,13 +188,19 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
   }
 
   Widget _buildProductImagesWidget(BuildContext context) {
+    final price =
+        controller.product?.priceRange.minimumPrice?.regularPrice?.value ?? 0.0;
+
     return Column(
       children: [
         AspectRatio(
           aspectRatio: 1.1,
-          child: Image.asset(
-            AppAssets.productDetailsImage,
-            fit: BoxFit.cover,
+          // child: Image.asset(
+          //   AppAssets.productDetailsImage,
+          //   fit: BoxFit.cover,
+          // ),
+          child: AppCacheImage(
+            imageUrl: controller.product?.image?.url ?? "",
           ),
         ),
 
@@ -212,13 +227,18 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(AppValues.p10),
-                        child: Image.asset(
-                          AppAssets.productDetailsImage,
-                          // productImages[index],
+                        child: AppCacheImage(
+                          imageUrl: controller.product?.image?.url ?? "",
                           height: getProductImageWidth(context),
                           width: getProductImageWidth(context),
-                          fit: BoxFit.cover,
                         ),
+                        // child: Image.asset(
+                        //   AppAssets.productDetailsImage,
+                        //   // productImages[index],
+                        //   height: getProductImageWidth(context),
+                        //   width: getProductImageWidth(context),
+                        //   fit: BoxFit.cover,
+                        // ),
                       ),
                     );
                   },
@@ -227,7 +247,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
 
               const SizedBox(height: AppValues.p8),
               Text(
-                'Men Block Print Regular Fit Shirt with Patch Pocket',
+                controller.product?.name ?? '',
                 textAlign: TextAlign.left,
                 style: AppTextStyle.interFont(
                   AppValues.f17,
@@ -262,7 +282,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                 // crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '₹2,699.00',
+                    '₹${price.toStringAsFixed(0)}',
                     style: AppTextStyle.interFont(AppValues.f14,
                         color: AppColors.neutralGrey700,
                         fontWeight: FontWeight.w600),

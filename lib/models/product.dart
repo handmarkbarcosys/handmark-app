@@ -5,6 +5,7 @@ class Product {
   final ProductDescription? description;
   final PriceRange priceRange;
   final ProductImage? image;
+  final String stockStatus;
 
   Product({
     required this.id,

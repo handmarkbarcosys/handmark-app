@@ -47,15 +47,18 @@ class BaseController extends GetxController {
       titleText: Row(
         children: [
           Icon(Icons.check_circle, color: Colors.white),
-          SizedBox(
-            width: AppValues.p10,
+          SizedBox(width: AppValues.p10),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTextStyle.interFont(
+                AppValues.f14,
+                color: AppColors.whiteColor,
+              ),
+              maxLines: null, // allow unlimited lines
+              softWrap: true, // enable wrapping
+            ),
           ),
-          Text(
-            message,
-            style: AppTextStyle.interFont(AppValues.f14,
-                color: AppColors.whiteColor),
-          ),
-          Spacer(),
           Icon(Icons.clear, color: Colors.white),
         ],
       ),

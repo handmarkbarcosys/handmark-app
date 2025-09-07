@@ -65,60 +65,7 @@ class ProductCard extends StatelessWidget {
                     child: ClipRRect(
                         borderRadius: BorderRadius.circular(5),
                         child:
-                            // imageUrl.isNotEmpty
-                            //     ?
-                            CachedNetworkImage(
-                          imageUrl: product.image?.url ?? "",
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Container(
-                            color: Colors.grey[200],
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                color: AppColors.primaryThemeColor,
-                                strokeWidth: 2,
-                              ),
-                            ),
-                          ),
-                          // progressIndicatorBuilder:
-                          //     (context, url, downloadProgress) =>
-                          //         CircularProgressIndicator(
-                          //             value: downloadProgress.progress),
-                          errorWidget: (context, url, error) {
-                            print('Image loading error: $error for URL: $url');
-                            return Container(
-                              color: Colors.grey[200],
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.image_not_supported,
-                                      color: Colors.grey[400], size: 30),
-                                  SizedBox(height: 4),
-                                  Text('No Image',
-                                      style: TextStyle(
-                                          color: Colors.grey[600],
-                                          fontSize: 10)),
-                                ],
-                              ),
-                            );
-                          },
-                        )
-                        // : Container(
-                        //     color: Colors.grey[200],
-                        //     child: Column(
-                        //       mainAxisAlignment: MainAxisAlignment.center,
-                        //       children: [
-                        //         Icon(Icons.image_outlined,
-                        //              color: Colors.grey[400], size: 30),
-                        //         SizedBox(height: 4),
-                        //         Text('No Image',
-                        //              style: TextStyle(
-                        //                color: Colors.grey[600],
-                        //                fontSize: 10
-                        //              )),
-                        //       ],
-                        //     ),
-                        //   ),
-                        ),
+                            AppCacheImage(imageUrl: product.image?.url ?? "")),
                   ),
                   if (isTopSeller)
                     Positioned(
@@ -234,7 +181,7 @@ class ProductCard extends StatelessWidget {
         ),
       ),
       onTap: () {
-        Get.toNamed(AppRoutes.productDetails);
+        Get.toNamed(AppRoutes.productDetails, arguments: product);
       },
     );
   }

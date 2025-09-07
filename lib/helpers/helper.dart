@@ -6,5 +6,6 @@ export 'app_values.dart';
 export 'app_common_app_bar.dart';
 export 'app_text.dart';
 export 'app_screen.dart';
+export 'app_cache_image.dart';
 // export '../../../network/graph_ql_service.dart';
 // export '../base/base_controller.dart';
