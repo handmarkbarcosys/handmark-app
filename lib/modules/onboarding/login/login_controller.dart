@@ -96,6 +96,8 @@ class LoginController extends BaseController {
     if (reponseToken.isNotEmpty) {
       token.value = reponseToken;
       UserPreferences.setToken(reponseToken);
+      await Get.putAsync<GraphQLService>(
+          () async => await GraphQLService().init(token: reponseToken));
       Get.offNamed(AppRoutes.mainTab);
     } else if (result.hasException) {
       print("Error: ${result.exception}");

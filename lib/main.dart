@@ -31,7 +31,15 @@ void main() async {
   await CartManager.init();
 
   // Initialize GraphQL service with GetX
-  await Get.putAsync<GraphQLService>(() async => await GraphQLService().init());
+  String token = UserPreferences.getToken() ?? "";
+
+  if (token.isNotEmpty) {
+    await Get.putAsync<GraphQLService>(
+        () async => await GraphQLService().init(token: token));
+  } else {
+    await Get.putAsync<GraphQLService>(
+        () async => await GraphQLService().init());
+  }
 
   runApp(const MyApp());
 }

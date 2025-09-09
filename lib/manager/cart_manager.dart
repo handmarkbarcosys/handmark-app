@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 import '../helpers/user_preferences.dart';
 import '../network/graph_ql_service.dart';
 
@@ -17,14 +18,14 @@ class CartManager {
   /// Get cart ID from local storage or fetch from API if not available
   static Future<String?> getCartId() async {
     String? cartId = UserPreferences.getCartId();
-    
+
     if (cartId == null || cartId.isEmpty) {
       cartId = await _fetchCartIdFromAPI();
       if (cartId != null) {
         UserPreferences.setCartId(cartId);
       }
     }
-    
+
     return cartId;
   }
 
@@ -40,12 +41,25 @@ class CartManager {
 
     try {
       final result = await _graphQLService.query(customerCartQuery);
-      
+
       if (result.hasException) {
+        final exception = result.exception;
+
+        // Check for network/HTTP related issues
+        if (exception!.linkException is ServerException) {
+          final serverException = exception.linkException as ServerException;
+
+          final statusCode = serverException.statusCode;
+          final body = serverException.parsedResponse?.data;
+
+          print("HTTP Status Code: $statusCode");
+          print("Response Body: $body");
+        }
+        // exception.graphqlErrors
         print("Error fetching cart ID: ${result.exception}");
         return null;
       }
-      
+
       return result.data?['customerCart']?['id'];
     } catch (e) {
       print("Exception fetching cart ID: $e");

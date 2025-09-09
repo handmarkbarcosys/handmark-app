@@ -5,7 +5,7 @@ class Product {
   final ProductDescription? description;
   final PriceRange priceRange;
   final ProductImage? image;
-  final String stockStatus;
+  final bool stockStatus;
 
   Product({
     required this.id,
@@ -14,6 +14,7 @@ class Product {
     this.description,
     required this.priceRange,
     this.image,
+    this.stockStatus = false, 
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
@@ -27,6 +28,7 @@ class Product {
       priceRange: PriceRange.fromJson(json['price_range'] ?? {}),
       image:
           json['image'] != null ? ProductImage.fromJson(json['image']) : null,
+      stockStatus: (json['stock_status'] ?? 'IN_STOCK') == 'IN_STOCK',
     );
   }
 
@@ -38,6 +40,7 @@ class Product {
       'description': description?.toJson(),
       'price_range': priceRange.toJson(),
       'image': image?.toJson(),
+      'stock_status': stockStatus,
     };
   }
 
@@ -53,6 +56,7 @@ class Product {
       image: ProductImage(
           url:
               'https://m.media-amazon.com/images/I/71oQulSnm3L._AC_UF894,1000_QL80_.jpg'),
+      stockStatus: true,
     );
   }
 

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:handmark_customer_app/helpers/helper.dart';
+
+import '../../../../app_routes.dart';
+import '../../../../helpers/user_preferences.dart';
 
 class SideMenu extends StatelessWidget {
   const SideMenu({Key? key}) : super(key: key);
@@ -206,23 +210,29 @@ class SideMenu extends StatelessWidget {
   }
 
   Widget _buildLogoutSection() {
-    return Container(
-      margin: EdgeInsets.only(bottom: AppValues.p5),
-      height: AppValues.p45,
-      child: Row(
-        children: [
-          AppSvg.sideMenuLogOut,
-          SizedBox(
-            width: AppValues.p10,
-          ),
-          Text(
-            'Logout',
-            style: AppTextStyle.interFont(
-              AppValues.f16,
-              color: Colors.red,
+    return InkWell(
+      onTap: () {
+        UserPreferences.clearAll();
+        Get.offAllNamed(AppRoutes.login);
+      },
+      child: Container(
+        margin: EdgeInsets.only(bottom: AppValues.p5),
+        height: AppValues.p45,
+        child: Row(
+          children: [
+            AppSvg.sideMenuLogOut,
+            SizedBox(
+              width: AppValues.p10,
             ),
-          )
-        ],
+            Text(
+              'Logout',
+              style: AppTextStyle.interFont(
+                AppValues.f16,
+                color: Colors.red,
+              ),
+            )
+          ],
+        ),
       ),
     );
     // return Container(
